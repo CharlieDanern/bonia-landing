@@ -57,6 +57,10 @@ export const api = {
   playgroundRead: (body) => call("POST", "/reception/web/playground/read", body),
   playgroundCalls: () => call("GET", "/reception/web/playground/calls"),
   playgroundCallOf: (uuid) => call("GET", `/reception/web/playground/calls/${encodeURIComponent(uuid)}`),
+  // "Gọi thật bằng số điện thoại của tôi" (founder 2026-10-18): the numbers this login may call Bonia's demo line from
+  playgroundPhones: () => call("GET", "/reception/web/playground/phones"),
+  addPlaygroundPhone: (number) => call("POST", "/reception/web/playground/phones", { number }),
+  removePlaygroundPhone: (number) => call("DELETE", `/reception/web/playground/phones/${encodeURIComponent(number)}`),
   saveProfile: (profile, version, sector) => call("PUT", "/reception/web/profile", { profile, version, ...(sector ? { sector } : {}) }),
   startImport: (input) => call("POST", "/reception/web/import", input),
   importStatus: (id) => call("GET", `/reception/web/import/${encodeURIComponent(id)}`),

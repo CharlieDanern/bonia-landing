@@ -11,6 +11,7 @@ import { EASE, MONO, SERIF, dims } from "../ui.js";
 import { Reader } from "./Reader.jsx";
 import { Select } from "./Select.jsx";
 import { RecentCalls, ResultCard, mmss } from "./Result.jsx";
+import { PhoneCallDialog } from "./PhoneCall.jsx";
 
 // The partner demo playground (founder 2026-10-13): a reseller shows Bonia to his clients. He picks one of 8 sectors,
 // types the business (name, address, opening hours, what it sells and its prices), picks a voice and the greeting,
@@ -23,6 +24,8 @@ import { RecentCalls, ResultCard, mmss } from "./Result.jsx";
 // Kịch bản (founder 2026-10-13: "kịch bản only for calls-out. calls-in are free"): Gọi vào, the tester calls as any
 // customer; or one of the sector's Gọi ra scenarios (the voice agent's, edited in the founder's prompt editor): Bonia
 // calls the tester, who plays the customer the card describes.
+// Gọi thật (founder 2026-10-18, ./PhoneCall.jsx): beside Gọi thử, a real phone call in from the tester's own number
+// to Bonia's demo line, answered as the business on this page; its result lands in Cuộc gọi gần đây.
 
 const SAVE_MS = 800;
 const ERRORS = {
@@ -61,6 +64,26 @@ export function Playground() {
   useEffect(load, [load]);
   const loadRecent = useCallback(() => { api.playgroundCalls().then((r) => setRecent(r.calls || [])).catch(() => {}); }, []);
   useEffect(loadRecent, [loadRecent]);
+
+  // Gọi thật: the numbers this login may call the demo line from (the voice agent keeps them, a day each)
+  const [phones, setPhones] = useState(null);
+  const [phoneOpen, setPhoneOpen] = useState(false);
+  useEffect(() => { api.playgroundPhones().then(setPhones).catch(() => {}); }, []);
+  const addPhone = async (number) => {
+    try { setPhones(await api.addPlaygroundPhone(number)); return null; } catch (e) { return { error: e?.error || "network" }; }
+  };
+  const removePhone = async (number) => { try { setPhones(await api.removePlaygroundPhone(number)); } catch { /* still listed */ } };
+  // a real call's result arrives on its own (the call is on the phone, not in this page): asked for while a number lasts
+  const phoneLive = (phones?.phones || []).length > 0;
+  useEffect(() => {
+    if (!phoneLive) return undefined;
+    const t = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      loadRecent();
+      api.playgroundPhones().then(setPhones).catch(() => {}); // a number past its day leaves the list
+    }, 12_000);
+    return () => clearInterval(t);
+  }, [phoneLive, loadRecent]);
 
   // what the backend keeps: the picks and the current sector's text
   const bodyOf = (p) => {
@@ -373,6 +396,14 @@ export function Playground() {
   const startBtn = (
     <button type="button" className="b-primary" onClick={start} style={{ height: phone ? 44 : 42, padding: "0 26px", borderRadius: 22, fontSize: phone ? 14.5 : 14 }}>{picked ? "▶ Bonia gọi cho bạn" : call.done ? "▶ Gọi lại" : "▶ Gọi thử"}</button>
   );
+  const phoneBtn = (
+    <button type="button" className="b-ghost" onClick={() => setPhoneOpen(true)} style={{ height: phone ? 44 : 42, padding: "0 20px", borderRadius: 22, fontSize: phone ? 14 : 13.5, display: "flex", alignItems: "center", gap: 7 }}>
+      <PhoneGlyph />Gọi thật bằng số điện thoại của tôi
+    </button>
+  );
+  const phoneDialog = phoneOpen && (
+    <PhoneCallDialog phones={phones} business={cur.business.name} outbound={!!picked} onAdd={addPhone} onRemove={removePhone} onClose={() => setPhoneOpen(false)} phone={phone} />
+  );
   const panel = (
     <div style={{ height: "100%", background: "#fff", border: "1px solid #D9D0BF", borderRadius: phone ? "18px 18px 0 0" : 14, overflow: "hidden", display: "flex", flexDirection: "column" }}>
       <div style={{ padding: "9px 12px 9px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, background: live ? "#F1F3EA" : "#F3F3EC", borderBottom: "1px solid #E2E6D6", flex: "none" }}>
@@ -458,6 +489,7 @@ export function Playground() {
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
               <Orb size={170} mood={mood} tone={live ? "green" : "warm"} pickup={pickups} lively={live} reduce={reduce} />
               <div style={{ marginTop: -14 }}>{startBtn}</div>
+              {!live && phoneBtn}
               <span style={{ ...eyebrow, textAlign: "center", lineHeight: 1.7 }}>{picked ? `GỌI RA · BẠN LÀ ${picked.customer.toUpperCase()}` : sectorName.toUpperCase()} · {savedLabel}</span>
               {!live && call.err && <span role="alert" style={{ fontSize: 12, color: "#A0412D", textAlign: "center" }}>{call.err}</span>}
             </div>
@@ -468,6 +500,7 @@ export function Playground() {
         <div style={{ position: "absolute", left: 0, right: 0, top: "calc(var(--tt-top) + 7px)", bottom: 0, transform: showPanel ? "none" : "translateY(105%)", opacity: showPanel ? 1 : 0, pointerEvents: showPanel ? "auto" : "none", transition: `transform 650ms ${EASE}, opacity 400ms ease`, zIndex: 6, boxShadow: "0 -8px 28px rgba(31,27,22,0.14)", borderRadius: "18px 18px 0 0" }}>
           {panel}
         </div>
+        {phoneDialog}
       </div>
     );
   }
@@ -492,7 +525,7 @@ export function Playground() {
         <div style={{ transform: live ? "scale(1)" : "scale(0.85)", transition: `transform 800ms ${EASE}`, marginTop: -40 }}>
           <Orb size={340} mood={mood} tone={live ? "green" : "warm"} pickup={pickups} lively={live} reduce={reduce} />
         </div>
-        {!live && startBtn}
+        {!live && <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>{startBtn}{phoneBtn}</div>}
         {live && <span style={{ fontFamily: MONO, fontSize: 10, letterSpacing: "0.16em", color: phaseC }}>{phaseLabel}</span>}
         <span style={{ ...eyebrow, marginTop: 6, textAlign: "center", maxWidth: 420, lineHeight: 1.7 }}>{picked ? `BONIA GỌI RA · BẠN LÀ ${picked.customer.toUpperCase()}` : `BONIA NGHE MÁY CHO ${cur.business.name ? cur.business.name.toUpperCase() : "…"}`}</span>
         {!live && call.err && <span role="alert" style={{ fontSize: 12, color: "#A0412D", textAlign: "center", maxWidth: 400, lineHeight: 1.5 }}>{call.err}</span>}
@@ -501,7 +534,17 @@ export function Playground() {
       <div style={{ position: "absolute", right: 48, width: 400, top: 56 + 24, bottom: 28, transform: showPanel ? "none" : "translateX(480px)", opacity: showPanel ? 1 : 0, pointerEvents: showPanel ? "auto" : "none", transition: `transform 650ms ${EASE}, opacity 400ms ease`, zIndex: 6 }}>
         {panel}
       </div>
+      {phoneDialog}
     </div>
+  );
+}
+
+/** A phone handset: Gọi thật. */
+function PhoneGlyph() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5.2 2.2 3.6 2a1.4 1.4 0 0 0-1.5 1.3c-.1 5.6 4.3 10.4 10.4 10.6a1.4 1.4 0 0 0 1.4-1.4l-.1-1.7a1 1 0 0 0-.8-.9l-2-.5a1 1 0 0 0-1 .3l-.8.9a8.3 8.3 0 0 1-4.2-4.2l.9-.8a1 1 0 0 0 .3-1l-.5-2a1 1 0 0 0-.9-.8z" />
+    </svg>
   );
 }
 
