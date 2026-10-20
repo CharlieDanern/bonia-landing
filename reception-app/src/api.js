@@ -72,6 +72,8 @@ export const api = {
   // "Mở trang cài đặt" in the Bonia app (2026-10-20): the code after the # of its link, traded once for a login
   linkLogin: (code) => call("POST", "/reception/web/login/link", { code }),
   state: () => call("GET", "/reception/web/state"),
+  // Tài khoản → Thanh toán (2026-10-20): the price, the bank transfer that pays it, the transfers so far
+  billing: () => call("GET", "/reception/web/billing"),
   setActive: (on) => call("PUT", "/reception/web/active", { on }),
   readback: (text, until) => call("POST", "/reception/web/today/readback", { text, until }),
   saveToday: (note) => call("PUT", "/reception/web/today", note),

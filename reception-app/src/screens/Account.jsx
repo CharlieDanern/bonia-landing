@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { QrGrid } from "../components/StoreQR.jsx";
 import { ACCOUNT, BILLING_INFO, DEVICES, INVOICE, PAY_HISTORY, PLAN, USAGE } from "../data/account.js";
 import { decimal, groupVnd, vnd } from "../lib/format.js";
 import { vietQrPayload } from "../lib/vietqr.js";
 import { DeskHeader, PhoneTabs, useLayout } from "../layout.jsx";
 import { copyToClipboard, useApp } from "../state.jsx";
+import { api } from "../api.js";
 import { flat } from "../data/settings.js";
 import { MONO, SERIF, dims } from "../ui.js";
 
@@ -19,8 +20,9 @@ const localPhone = (n) => { const d = String(n || "").replace(/\D/g, ""); const 
 
 /**
  * A real account (handoff 14 A11, founder 2026-10-06): who is signed in, the 14-day trial that starts at the first
- * Bật Bonia (after it, unpaid, calls are refused), and Đăng xuất. Payment is arranged with Bonia until it is in the
- * app; the demo keeps its sample plan, invoice and devices.
+ * Bật Bonia (after it, unpaid, calls are refused), paying by bank transfer (2026-10-20: the memo carries the account's
+ * code, and Bonia adds the days by itself once the money arrives), and Đăng xuất. The demo keeps its sample plan,
+ * invoice and devices.
  */
 function RealAccount() {
   const app = useApp();
@@ -38,6 +40,16 @@ function RealAccount() {
   const ended = s.ok === false;
   const started = !!s.trial_ends_at;
   const left = s.days_left || 0;
+  // the bank transfer, read again whenever the service changes (a payment arrived)
+  const [bill, setBill] = useState(null);
+  const [copied, setCopied] = useState("");
+  useEffect(() => {
+    let on = true;
+    api.billing().then((b) => on && setBill(b)).catch(() => {});
+    return () => { on = false; };
+  }, [s.paid_until, s.trial_ends_at]);
+  const copy = (k, v) => { copyToClipboard(v); setCopied(k); setTimeout(() => setCopied(""), 1600); };
+  const canPay = !!bill?.bank && (paid || started || ended);
   const plan = (
     <div style={{ ...card, borderColor: ended ? "#EBCFC4" : "#E4DCCB" }}>
       <span style={{ fontFamily: MONO, fontSize: 9, letterSpacing: "0.18em", color: "#6E6255" }}>GÓI</span>
@@ -48,7 +60,7 @@ function RealAccount() {
       ) : ended ? (
         <>
           <span style={{ fontSize: d.fs.title, fontWeight: 600, color: "#A0412D" }}>Hết dùng thử ngày {ddmm(s.trial_ends_at)}</span>
-          <span style={{ fontSize: d.fs.small, lineHeight: 1.55, color: "#4A4239" }}>Bonia đang từ chối cuộc gọi chuyển tới. Thanh toán {groupVnd(PLAN.price)}đ/tháng để Bonia nghe máy lại.</span>
+          <span style={{ fontSize: d.fs.small, lineHeight: 1.55, color: "#4A4239" }}>Bonia đang từ chối cuộc gọi chuyển tới. Thanh toán {groupVnd(PLAN.price)}đ/tháng (chưa gồm VAT) để Bonia nghe máy lại.</span>
         </>
       ) : started ? (
         <>
@@ -58,7 +70,7 @@ function RealAccount() {
           <div style={{ height: 5, borderRadius: 3, background: "#E4DCCB", overflow: "hidden" }}>
             <div style={{ width: `${Math.min(100, ((TRIAL_DAYS - left) / TRIAL_DAYS) * 100)}%`, height: "100%", background: "#4A6B3A" }} />
           </div>
-          <span style={{ fontSize: d.fs.small, color: "#4A4239" }}>Hết dùng thử ngày {ddmm(s.trial_ends_at)}, sau đó {groupVnd(PLAN.price)}đ/tháng.</span>
+          <span style={{ fontSize: d.fs.small, color: "#4A4239" }}>Hết dùng thử ngày {ddmm(s.trial_ends_at)}, sau đó {groupVnd(PLAN.price)}đ/tháng, chưa gồm VAT.</span>
         </>
       ) : (
         <>
@@ -66,7 +78,41 @@ function RealAccount() {
           <span style={{ fontSize: d.fs.small, lineHeight: 1.55, color: "#4A4239" }}>Bắt đầu khi bạn bật Bonia. Sau đó {groupVnd(PLAN.price)}đ/tháng, chưa gồm VAT, gồm {PLAN.minutes} phút.</span>
         </>
       )}
-      {!paid && (started || ended) && <span style={{ fontSize: d.fs.small, color: "#4A4239", lineHeight: 1.5 }}>Thanh toán: gọi hoặc nhắn Bonia ở số đã hỗ trợ bạn cài đặt, hoặc để lại số tại <a href="https://bonia.vn/reception" target="_blank" rel="noreferrer">bonia.vn/reception</a>.</span>}
+      {!paid && (started || ended) && !canPay && <span style={{ fontSize: d.fs.small, color: "#4A4239", lineHeight: 1.5 }}>Thanh toán: gọi hoặc nhắn Bonia ở số đã hỗ trợ bạn cài đặt, hoặc để lại số tại <a href="https://bonia.vn/reception" target="_blank" rel="noreferrer">bonia.vn/reception</a>.</span>}
+    </div>
+  );
+  const copyBtn = (k, v) => (
+    <button type="button" className="b-ghost" onClick={() => copy(k, v)} style={{ height: 26, padding: "0 10px", borderRadius: 13, fontSize: 12.5, marginLeft: 8 }}>{copied === k ? "Đã chép" : "Chép"}</button>
+  );
+  const pay = canPay && (
+    <div style={{ ...card, gap: 10, borderColor: ended ? "#EBCFC4" : "#E4DCCB" }}>
+      <span style={{ fontFamily: MONO, fontSize: 9, letterSpacing: "0.18em", color: "#6E6255" }}>{paid ? "GIA HẠN" : "THANH TOÁN"}</span>
+      <span style={{ fontSize: d.fs.small, lineHeight: 1.55, color: "#4A4239" }}>
+        {ended ? "Chuyển khoản để Bonia nghe máy lại. " : paid ? `Mỗi lần chuyển thêm ${bill.days} ngày, sau ngày ${ddmm(s.paid_until)}. ` : `Thời gian bạn trả bắt đầu sau khi hết dùng thử (${ddmm(s.trial_ends_at)}). `}
+        Ghi đúng nội dung chuyển khoản: Bonia tự gia hạn khi nhận được tiền, thường trong vài phút.
+      </span>
+      <div style={{ display: "flex", gap: 16, alignItems: "flex-start", flexWrap: phone ? "wrap" : "nowrap" }}>
+        {bill.qr_url && <img src={bill.qr_url} alt="Mã QR chuyển khoản" width={150} height={150} style={{ borderRadius: 8, border: "1px solid #E4DCCB", background: "#fff", flex: "none" }} onError={(e) => { e.currentTarget.style.display = "none"; }} />}
+        <div style={{ display: "grid", gridTemplateColumns: "auto minmax(0,1fr)", gap: "7px 14px", fontSize: d.fs.small, alignItems: "center", minWidth: 0 }}>
+          <span style={muted}>Ngân hàng</span><span>{bill.bank.code}</span>
+          <span style={muted}>Số tài khoản</span><span style={{ fontFamily: MONO, overflowWrap: "anywhere" }}>{bill.bank.account}{copyBtn("acct", bill.bank.account)}</span>
+          <span style={muted}>Chủ tài khoản</span><span>{bill.bank.holder}</span>
+          <span style={muted}>Số tiền</span><span><span style={{ fontFamily: MONO }}>{vnd(bill.total_vnd)}</span> <span style={muted}>· {bill.days} ngày, {groupVnd(bill.price_vnd)}đ + VAT {Math.round(bill.vat_rate * 100)}%</span></span>
+          <span style={muted}>Nội dung</span><span style={{ fontFamily: MONO, fontWeight: 600 }}>{bill.memo}{copyBtn("memo", bill.memo)}</span>
+        </div>
+      </div>
+      {bill.payments.length > 0 && (
+        <div style={{ display: "flex", flexDirection: "column", paddingTop: 4 }}>
+          <span style={{ fontSize: d.fs.small, fontWeight: 600, paddingBottom: 4 }}>Đã thanh toán</span>
+          {bill.payments.map((p) => (
+            <div key={p.at} style={{ display: "grid", gridTemplateColumns: "1fr auto auto", gap: 14, minHeight: 32, alignItems: "center", borderTop: "1px solid #EFE9DD", fontSize: d.fs.small }}>
+              <span>{ddmm(p.at)}</span>
+              <span style={{ fontFamily: MONO }}>{vnd(p.amount_vnd)}</span>
+              <span style={{ color: p.days ? "#4A6B3A" : "#6E6255", textAlign: "right" }}>{p.days ? `+${p.days} ngày` : "chưa đủ 1 ngày"}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
   const who = (
@@ -83,6 +129,7 @@ function RealAccount() {
       <span style={{ fontFamily: SERIF, fontSize: d.fs.h1 }}>Tài khoản</span>
       {who}
       {plan}
+      {pay}
       {out}
     </div>
   );
