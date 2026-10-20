@@ -7,7 +7,7 @@ import { Account } from "./screens/Account.jsx";
 import { History } from "./screens/History.jsx";
 import { Live } from "./screens/Live.jsx";
 import { Settings } from "./screens/Settings.jsx";
-import { QrLanding, Start, StartLink } from "./screens/Start.jsx";
+import { LinkLanding, QrLanding, Start, StartLink } from "./screens/Start.jsx";
 import { TryBonia } from "./screens/TryBonia.jsx";
 import { FinanceHistory } from "./finance/History.jsx";
 import { FinanceAccount, FinanceSettings } from "./finance/screens.jsx";
@@ -66,6 +66,9 @@ function FinanceApp() {
 export default function App() {
   const app = useApp();
   const [atPlayground] = useRoute("/playground");
+  const [atLink] = useRoute("/vao");
+  // the Bonia app's "Mở trang cài đặt" link signs this browser in as its account, whoever was signed in before
+  if (atLink) return <LinkLanding />;
   // the partner playground (founder 2026-10-13): a demo login lives at /playground, whatever path it opened
   if (app.account.status === "in" && app.account.playground) {
     return (

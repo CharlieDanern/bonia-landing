@@ -39,7 +39,8 @@ export async function call(method, path, body) {
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    if (res.status === 401 && !path.includes("/login/")) token.set(null);
+    // forget the refused token only: a newer login may have replaced it meanwhile
+    if (res.status === 401 && !path.includes("/login/") && token.get() === t) token.set(null);
     throw { status: res.status, ...data };
   }
   return data;
@@ -68,6 +69,8 @@ export const api = {
   // handoff 14: QR sign-in, Bonia on/off, Hôm nay, the Orb tip
   qrStart: () => call("POST", "/reception/web/login/qr", {}),
   qrPoll: (id, secret) => call("GET", `/reception/web/login/qr/${encodeURIComponent(id)}?s=${encodeURIComponent(secret)}`),
+  // "Mở trang cài đặt" in the Bonia app (2026-10-20): the code after the # of its link, traded once for a login
+  linkLogin: (code) => call("POST", "/reception/web/login/link", { code }),
   state: () => call("GET", "/reception/web/state"),
   setActive: (on) => call("PUT", "/reception/web/active", { on }),
   readback: (text, until) => call("POST", "/reception/web/today/readback", { text, until }),

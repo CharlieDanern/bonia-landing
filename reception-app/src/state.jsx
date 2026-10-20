@@ -286,11 +286,15 @@ export function AppStateProvider({ children }) {
   }, []);
 
   // ── account (not in demo mode) ──────────────────────────────────────────
+  // only the latest load counts: a sign-in while the old login's account is still loading (the app's link) wins
+  const accountSeq = useRef(0);
   const loadAccount = useCallback(async () => {
+    const seq = ++accountSeq.current;
     if (demo || !token.get()) return setAccount(demo ? { status: "demo" } : { status: "out" });
     setAccount((a) => (a.status === "in" ? a : { status: "loading" }));
     try {
       const me = await api.me();
+      if (seq !== accountSeq.current) return;
       setSettings(withSaved(withAllFields(me.profile)));
       bizSeq.current++;
       setBiz(fromState(me));
@@ -298,6 +302,7 @@ export function AppStateProvider({ children }) {
       // playground: a demo login of the partner playground (founder 2026-10-13), which opens on it
       setAccount({ status: "in", phone: me.phone, version: me.version, firstRun: !me.profile, company: me.sector === "finance" ? me.profile?.company || me.name || null : null, bank: me.sector === "finance" && me.profile?.kind === "bank", playground: !!me.playground });
     } catch (e) {
+      if (seq !== accountSeq.current) return;
       setAccount(e.status === 401 ? { status: "out" } : { status: "error", error: e.error || "network" });
     }
   }, [demo]);

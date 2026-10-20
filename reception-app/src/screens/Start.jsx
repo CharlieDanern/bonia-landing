@@ -138,6 +138,58 @@ export function StartLink({ code }) {
   return null;
 }
 
+/**
+ * /vao#c=…: "Mở trang cài đặt" in the Bonia app (2026-10-20). An owner with only a phone can't scan the QR with it, so
+ * the app opens this page with a one-use code: signed in as that account (instead of whoever was), then Cài đặt.
+ */
+export function LinkLanding() {
+  const app = useApp();
+  const [, navigate] = useLocation();
+  const [failed, setFailed] = useState(false);
+  const tried = useRef(new Set());
+  const appRef = useRef(app);
+  appRef.current = app;
+  useEffect(() => {
+    const take = (first) => {
+      const code = new URLSearchParams(window.location.hash.slice(1)).get("c") || "";
+      // the code leaves the address bar and the history at once
+      if (window.location.hash) window.history.replaceState(window.history.state, "", window.location.pathname);
+      const a = appRef.current;
+      if (a.demo) return void navigate("/cai-dat", { replace: true });
+      if (!code) return void (first && !tried.current.size && setFailed(true));
+      if (tried.current.has(code)) return;
+      tried.current.add(code);
+      setFailed(false);
+      api.linkLogin(code)
+        .then(async ({ token }) => {
+          known.set();
+          await appRef.current.signIn(token);
+          navigate("/cai-dat", { replace: true });
+        })
+        .catch(() => setFailed(true));
+    };
+    take(true);
+    // a new link opened in a tab already here changes only the part after the #
+    const onHash = () => take(false);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [navigate]);
+  return (
+    <div style={{ position: "absolute", inset: 0, background: "#F2EEE6", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 }}>
+      {failed ? (
+        <div style={{ maxWidth: 420, display: "flex", flexDirection: "column", gap: 14 }}>
+          <img src={BONIA_MARK} alt="Bonia" style={{ height: 26, width: "auto", alignSelf: "flex-start" }} />
+          <h1 style={{ margin: 0, fontFamily: SERIF, fontWeight: 400, fontSize: 28, lineHeight: 1.2 }}>Liên kết đã hết hạn</h1>
+          <span style={{ fontSize: 15, lineHeight: 1.55, color: "#4A4239" }}>Mỗi liên kết chỉ dùng được một lần, trong 2 phút. Mở lại ứng dụng Bonia và bấm Mở trang cài đặt.</span>
+          <button type="button" className="b-primary" onClick={() => navigate(app.account.status === "in" ? "/cai-dat" : PATH.login, { replace: true })} style={{ height: 48, borderRadius: 24, fontSize: 15, alignSelf: "flex-start", padding: "0 22px" }}>
+            {app.account.status === "in" ? "Vào trang cài đặt" : "Đăng nhập cách khác"}
+          </button>
+        </div>
+      ) : <span style={{ fontSize: 14, color: "#4A4239" }}>Đang mở…</span>}
+    </div>
+  );
+}
+
 /** /qr/…: the sign-in QR scanned with the phone's camera instead of the Bonia app. */
 export function QrLanding() {
   return (
