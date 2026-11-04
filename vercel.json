@@ -38,6 +38,7 @@
     { "source": "/business", "destination": "/business.html" },
     { "source": "/reception", "destination": "/reception.html" },
     { "source": "/retail", "destination": "/retail.html" },
-    { "source": "/huong-dan", "destination": "/huong-dan.html" }
+    { "source": "/huong-dan", "destination": "/huong-dan.html" },
+    { "source": "/about", "destination": "/about.html" }
   ]
 }

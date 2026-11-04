@@ -119,8 +119,12 @@ export default function Home() {
       </main>
 
       <footer className="hm-foot">
-        <span>© 2026 Bonia · Công ty TNHH Duy Nhiên Investment</span>
+        <span>
+          © 2026 Bonia · Công ty TNHH Duy Nhiên Investment · Sáng lập bởi{' '}
+          <a href="/about" className="hm-foot-team">Nguyễn Duy &amp; Bùi Hoàng Ngọc Dũng</a>
+        </span>
         <nav aria-label="Liên kết cuối trang" className="hm-foot-links">
+          <a href="/about">Về chúng tôi</a>
           <a href="/privacy.html">Quyền riêng tư</a>
           <a href="/terms.html">Điều khoản</a>
           <a href="/support.html">Hỗ trợ</a>

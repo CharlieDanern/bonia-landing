@@ -336,6 +336,11 @@ a:hover {
 .hm-foot-links a:hover {
   color: #6e6255;
 }
+.hm-foot-team {
+  color: #6e6255;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,
