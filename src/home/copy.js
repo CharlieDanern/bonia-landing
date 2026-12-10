@@ -1,0 +1,150 @@
+// Copy for the homepage (bonia.vn/), which sells Bonia Pro (2026-12-10; the founder edits copy himself).
+// Every fact here is checked against BONIA.md §2 and the store plans: no invented numbers, features,
+// testimonials or statistics. It came from the design templates, so it also holds wording the page does not use.
+//
+// Wording rules that come from earlier founder rulings (do not break them):
+//   - No Zalo as a product feature or channel. (The one Zalo mention, the founder's support number in
+//     the page's last section, is his own request of 2026-12-10.)
+//   - Bonia never confirms a booking or an order and never promises for the owner: it asks, notes and "báo lại".
+//   - No "miễn phí trọn đời", no "cài đặt 1 phút". Setup is the founder's "Cài đặt 5–10 phút" (turning on call forwarding).
+//   - The notification's real actions are "Gọi lại" and "Bỏ qua".
+
+export const LINKS = {
+  appStore: 'https://apps.apple.com/vn/app/bonia/id6761518423',
+  playStore: 'https://play.google.com/store/apps/details?id=net.bonia.app',
+  terms: '/terms.html',
+  privacy: '/privacy.html',
+  support: '/support.html',
+  about: '/about.html',
+}
+
+export const BRAND = {
+  name: 'Bonia',
+  product: 'Bonia Pro',
+  descriptor: 'Trợ lý nghe điện thoại Bonia',
+  logo: '/bonia-mark.png', // 512×512, transparent: dots falling into a navy funnel, one mint dot out
+}
+
+export const NAV = [
+  { label: 'Tính năng', href: '#tinh-nang' },
+  { label: 'Cách hoạt động', href: '#cach-hoat-dong' },
+  { label: 'Bảng giá', href: '#bang-gia' },
+  { label: 'Câu hỏi', href: '#cau-hoi' },
+]
+
+export const HERO = {
+  eyebrow: 'Trợ lý AI nghe điện thoại',
+  status: 'Đang trực 24/7',
+  // Three headline options; each template uses the one its layout was designed around.
+  headlines: {
+    threeBeat: ['Nghe máy.', 'Ghi việc.', 'Báo lại.'],
+    busy: ['Bạn bận.', 'Bonia nghe máy.'],
+    hands: ['Bận tay?', 'Để Bonia nghe thay.'],
+    allDay: ['Có người nghe máy,', '24 giờ mỗi ngày.'],
+    assistant: ['Trợ lý AI nghe điện thoại', 'cho công việc của bạn.'], // the founder's own ad headline
+  },
+  sub: 'Trợ lý AI nghe điện thoại cho công việc của bạn. Khi bạn bận hoặc nhỡ máy, Bonia nghe thay, hỏi khách cần gì và báo lại cho bạn ngay sau cuộc gọi.',
+  subShort: 'Khi bạn bận hoặc nhỡ máy, Bonia nghe thay, hỏi khách cần gì và báo lại cho bạn.',
+  points: ['Giữ nguyên số điện thoại đang dùng', 'Dùng thử 14 ngày miễn phí', 'iPhone và Android'],
+  cta: 'Dùng thử 14 ngày miễn phí',
+  ctaNote: 'Sau đó 99.000đ/tháng',
+  // The two small text blocks the reference layout pins at the top left and the bottom right.
+  noteLeft: 'Trợ lý AI nghe điện thoại cho công việc của bạn',
+  noteRight: 'Mọi cuộc gọi đến đều có người nghe. Việc cần biết được báo lại cho bạn, ngay trên số điện thoại đang dùng.',
+}
+
+// One sample call, used wherever a template shows Bonia at work (live transcript, phone screen, captions).
+export const CALL = {
+  business: 'Spa Tâm An',
+  time: '14:32',
+  caller: { name: 'Chị Lan', number: '0903 ••• 218' },
+  turns: [
+    { who: 'bonia', text: 'Dạ, Spa Tâm An xin nghe ạ.' },
+    { who: 'caller', text: 'Em ơi, chị muốn đặt lịch gội đầu chiều mai, tầm ba giờ.' },
+    { who: 'bonia', text: 'Dạ, chị cho em xin tên với ạ?' },
+    { who: 'caller', text: 'Chị Lan nha em.' },
+    { who: 'bonia', text: 'Dạ em ghi lại rồi ạ: chị Lan, gội đầu ba giờ chiều mai. Em báo lại để bên em gọi xác nhận với chị nha.' },
+  ],
+  // What lands on the owner's phone after the call.
+  summary: {
+    app: 'Bonia',
+    title: 'Chị Lan muốn đặt lịch',
+    body: 'Gội đầu, 15:00 ngày mai. Cần gọi lại để xác nhận.',
+    actions: ['Gọi lại', 'Bỏ qua'],
+  },
+}
+
+// A day of calls, for anything that shows "around the clock" (dial, log, ticker). hour is 0–24 decimal.
+export const DAY_LOG = [
+  { time: '02:14', hour: 2.23, who: 'Homestay', note: 'Khách hỏi phòng đôi cuối tuần. Đã ghi số để gọi lại.', tag: 'Lời nhắn' },
+  { time: '07:05', hour: 7.08, who: 'Sửa điện lạnh', note: 'Máy lạnh không mát, ở quận 7. Cần gọi lại báo giá.', tag: 'Cần gọi lại' },
+  { time: '09:40', hour: 9.67, who: 'Shipper', note: 'Giao hàng. Đã dặn để ở phòng bảo vệ như bạn ghi.', tag: 'Đã dặn' },
+  { time: '12:30', hour: 12.5, who: 'Tiệm hoa', note: 'Đặt bó hoa sinh nhật, ghé lấy lúc 17:00.', tag: 'Cần gọi lại' },
+  { time: '14:32', hour: 14.53, who: 'Spa', note: 'Chị Lan muốn đặt lịch gội đầu 15:00 ngày mai.', tag: 'Cần gọi lại' },
+  { time: '19:05', hour: 19.08, who: 'Quán ăn', note: 'Hỏi đặt bàn 6 người, 19:00 thứ Bảy.', tag: 'Cần gọi lại' },
+  { time: '22:48', hour: 22.8, who: 'Số lạ', note: 'Mời vay tiêu dùng. Đã đánh dấu làm phiền, không tính phút.', tag: 'Làm phiền' },
+]
+
+// What Bonia Pro adds. `key` lets a template pick icons or order; keep the wording.
+export const FEATURES = [
+  { key: 'voice', title: 'Giọng nói tự nhiên', body: '12 giọng Việt, nam và nữ, nói chuyện như người thật. Bạn chọn giọng hợp với công việc của mình.' },
+  { key: 'custom', title: 'Tùy chỉnh Bonia', body: 'Viết bằng lời của bạn: bạn làm gì, muốn Bonia trả lời khách ra sao. Bonia đọc, tóm lại, hỏi thêm khi cần. Bạn bấm Xác nhận là xong.' },
+  { key: 'prices', title: 'Bảng giá', body: 'Chụp hoặc tải bảng giá lên. Khách hỏi giá, Bonia trả lời theo đúng bảng giá của bạn.' },
+  { key: 'today', title: 'Đặc biệt hôm nay', body: 'Hôm nay giảm 10%? Hôm nay nghỉ? Ghi một dòng, Bonia nói với khách ngay trong ngày.' },
+  { key: 'summary', title: 'Tóm tắt sau mỗi cuộc gọi', body: 'Ai gọi, cần gì, có cần gọi lại không. Bạn xem lại được toàn bộ nội dung cuộc gọi.' },
+  { key: 'live', title: 'Nghe trực tiếp, nhận máy khi cần', body: 'Theo dõi cuộc gọi Bonia đang nghe và nhận máy chỉ với một chạm. Bạn luôn là người quyết định.' },
+  { key: 'spam', title: 'Cuộc gọi làm phiền không tính phút', body: 'Telesales, số lạ gọi nhiều lần: Bonia nghe giúp, và phút của bạn chỉ dành cho khách thật.' },
+  { key: 'shipper', title: 'Dặn shipper theo ý bạn', body: 'Shipper gọi lúc bạn bận? Bonia dặn đúng lời bạn ghi: để hàng ở phòng bảo vệ, cổng sau…' },
+]
+
+// The 12 Pro voices as the app names them. Each has a real sample on the site (the same file the app plays
+// when a voice is tapped): `/app/voices/<id>.mp3`, about 3 s, saying VOICE_SAMPLE_LINE. A template may let
+// the visitor tap a name to hear it (only ever on a tap, never autoplay).
+export const VOICES = [
+  { id: 'huyen', name: 'Huyền', gender: 'nữ' }, { id: 'giang', name: 'Giang', gender: 'nữ' },
+  { id: 'ngoc', name: 'Ngọc', gender: 'nữ' }, { id: 'oanh', name: 'Oanh', gender: 'nữ' },
+  { id: 'tram', name: 'Trâm', gender: 'nữ' }, { id: 'thu', name: 'Thu', gender: 'nữ' },
+  { id: 'tuyet', name: 'Tuyết', gender: 'nữ' }, { id: 'toan', name: 'Toàn', gender: 'nam' },
+  { id: 'lam', name: 'Lâm', gender: 'nam' }, { id: 'do', name: 'Đô', gender: 'nam' },
+  { id: 'tuan', name: 'Tuấn', gender: 'nam' }, { id: 'hoang', name: 'Hoàng', gender: 'nam' },
+]
+export const voiceSample = (id) => `/app/voices/${id}.mp3`
+export const VOICE_SAMPLE_LINE = 'Xin chào, em có thể giúp gì cho mình ngày hôm nay ạ?'
+export const VOICE_TRY_LABEL = 'Nghe thử giọng'
+
+export const PRICING = {
+  title: 'Bảng giá',
+  lead: 'Bắt đầu miễn phí. Lên Pro khi Bonia đã thành trợ lý của bạn.',
+  plans: [
+    {
+      id: 'free', name: 'Miễn phí', price: '0đ', per: '', minutes: '20 phút mỗi tháng',
+      points: ['Bonia nghe máy khi bạn bận hoặc nhỡ', 'Tóm tắt và nội dung cuộc gọi', 'Giọng nói cơ bản'],
+      cta: 'Tải Bonia',
+    },
+    {
+      id: 'pro', name: 'Bonia Pro', price: '99.000đ', per: '/tháng', minutes: '60 phút mỗi tháng', featured: true,
+      badge: 'Dùng thử 14 ngày miễn phí',
+      points: ['12 giọng nói tự nhiên', 'Tùy chỉnh Bonia theo công việc của bạn', 'Bảng giá và Đặc biệt hôm nay', 'Cuộc gọi làm phiền không tính phút'],
+      cta: 'Dùng thử 14 ngày miễn phí',
+    },
+    {
+      id: 'proplus', name: 'Bonia Pro+', price: '199.000đ', per: '/tháng', minutes: '200 phút mỗi tháng',
+      points: ['Mọi thứ trong Bonia Pro', 'Nhiều phút hơn cho ngày đông khách'],
+      cta: 'Chọn Pro+ trong app',
+    },
+  ],
+  fine: 'Mua trong ứng dụng qua App Store hoặc Google Play. Hủy ít nhất 24 giờ trước khi hết 14 ngày dùng thử để tránh phát sinh phí. Nhà mạng có thể tính phí chuyển hướng cuộc gọi theo gói cước của bạn.',
+}
+
+export const FAQ = [
+  { q: 'Tôi có phải đổi số điện thoại không?', a: 'Không. Bonia hoạt động qua tính năng chuyển hướng cuộc gọi có sẵn của nhà mạng, bạn giữ nguyên số đang dùng.' },
+  { q: 'Bonia nghe máy lúc nào?', a: 'Khi bạn không bắt máy hoặc từ chối cuộc gọi. Lúc rảnh, bạn vẫn nghe máy như bình thường.' },
+  { q: 'Bonia có tự nhận lịch, chốt đơn thay tôi không?', a: 'Không. Bonia hỏi và ghi lại việc khách cần, rồi báo lại cho bạn. Bạn là người quyết định.' },
+  { q: 'Dùng được trên điện thoại nào?', a: 'iPhone và Android dùng SIM Việt Nam.' },
+  { q: 'Hết 14 ngày dùng thử thì sao?', a: 'Gói Pro tự gia hạn 99.000đ/tháng qua App Store hoặc Google Play. Hủy ít nhất 24 giờ trước khi hết dùng thử thì không phát sinh phí, và bạn tiếp tục dùng gói Miễn phí.' },
+]
+
+export const FINAL = {
+  title: 'Để Bonia nghe máy từ hôm nay.',
+  lines: ['Dùng thử 14 ngày miễn phí.', 'Giữ nguyên số điện thoại đang sử dụng.'],
+}
