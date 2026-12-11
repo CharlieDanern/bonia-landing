@@ -52,12 +52,29 @@ export const api = {
    * Announcement pushes. GET carries live audience sizes AND the history, so
    * the composer can show "how many people would this reach" before anything
    * is sent. POST with dry_run counts without contacting APNs or FCM.
+   * A real send is also kept as a notice in each recipient's app (Thông báo).
    */
   broadcasts: () => request("/admin-portal/broadcasts"),
-  sendBroadcast: ({ title, body, audience, phones, dryRun }) =>
+  // `button` is the notice's one optional button in the app's Thông báo list:
+  // { action, label, url }. Sent only when there is one, so a backend from
+  // before Thông báo receives exactly what it always did.
+  sendBroadcast: ({ title, body, audience, phones, dryRun, button }) =>
     request("/admin-portal/broadcast", {
       method: "POST",
-      body: { title, body, audience, phones, dry_run: !!dryRun },
+      body: {
+        title,
+        body,
+        audience,
+        phones,
+        dry_run: !!dryRun,
+        ...(button?.action
+          ? {
+              action: button.action,
+              action_label: button.label,
+              ...(button.action === "url" ? { action_url: button.url } : {}),
+            }
+          : {}),
+      },
     }),
   registrations: (status = "pending") =>
     request(`/admin-portal/registrations?status=${status}`),

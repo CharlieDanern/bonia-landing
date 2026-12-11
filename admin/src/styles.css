@@ -545,6 +545,11 @@ textarea.bc-input { resize: vertical; line-height: 1.45; }
 .bc-notif-body { font-size: 13px; color: #334155; line-height: 1.4; margin-top: 2px; overflow-wrap: anywhere; }
 
 .bc-confirm-preview { background: #f1f5f9; border-radius: 10px; padding: 10px 12px; }
+/* the notice's button as the app's Thông báo list shows it (not clickable here) */
+.bc-notice-btn {
+  margin-top: 10px; padding: 8px 12px; border-radius: 8px; background: #0f172a; color: #fff;
+  font-size: 12px; font-weight: 600; text-align: center; overflow-wrap: anywhere;
+}
 
 .bc-h2 { font-size: 15px; font-weight: 700; color: #0f172a; margin: 30px 0 12px; }
 .bc-dry { opacity: 0.55; }
