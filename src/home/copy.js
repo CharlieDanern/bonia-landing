@@ -88,9 +88,9 @@ export const DAY_LOG = [
 // What Bonia Pro adds. `key` lets a template pick icons or order; keep the wording.
 export const FEATURES = [
   { key: 'voice', title: 'Giọng nói tự nhiên', body: '12 giọng Việt, nam và nữ, nói chuyện như người thật. Bạn chọn giọng hợp với công việc của mình.' },
-  { key: 'custom', title: 'Tùy chỉnh Bonia', body: 'Viết bằng lời của bạn: bạn làm gì, muốn Bonia trả lời khách ra sao. Bonia đọc, tóm lại, hỏi thêm khi cần. Bạn bấm Xác nhận là xong.' },
+  { key: 'custom', title: 'Kho kiến thức', body: 'Bạn có thể thêm mọi thông tin về cơ sở của mình bằng cách nhập trực tiếp, chụp ảnh hoặc tải lên. Bonia tự sắp xếp, hỏi lại nếu có chỗ chưa rõ và chỉ dùng sau khi bạn phê duyệt.' },
   { key: 'prices', title: 'Bảng giá', body: 'Chụp hoặc tải bảng giá lên. Khách hỏi giá, Bonia trả lời theo đúng bảng giá của bạn.' },
-  { key: 'today', title: 'Đặc biệt hôm nay', body: 'Hôm nay giảm 10%? Hôm nay nghỉ? Ghi một dòng, Bonia nói với khách ngay trong ngày.' },
+  { key: 'today', title: 'Ngoại lệ hôm nay', body: 'Hôm nay giảm 10%? Hôm nay nghỉ? Ghi một dòng, Bonia nói với khách ngay trong ngày.' },
   { key: 'summary', title: 'Tóm tắt sau mỗi cuộc gọi', body: 'Ai gọi, cần gì, có cần gọi lại không. Bạn xem lại được toàn bộ nội dung cuộc gọi.' },
   { key: 'live', title: 'Nghe trực tiếp, nhận máy khi cần', body: 'Theo dõi cuộc gọi Bonia đang nghe và nhận máy chỉ với một chạm. Bạn luôn là người quyết định.' },
   { key: 'spam', title: 'Cuộc gọi làm phiền không tính phút', body: 'Telesales, số lạ gọi nhiều lần: Bonia nghe giúp, và phút của bạn chỉ dành cho khách thật.' },
@@ -124,12 +124,12 @@ export const PRICING = {
     {
       id: 'pro', name: 'Bonia Pro', price: '99.000đ', per: '/tháng', minutes: '60 phút mỗi tháng', featured: true,
       badge: 'Dùng thử 14 ngày miễn phí',
-      points: ['12 giọng nói tự nhiên', 'Tùy chỉnh Bonia theo công việc của bạn', 'Bảng giá và Đặc biệt hôm nay', 'Cuộc gọi làm phiền không tính phút'],
+      points: ['12 giọng nói tự nhiên', 'Kho kiến thức về cơ sở của bạn', 'Bảng giá và Ngoại lệ hôm nay', 'Chuyển máy cho nhân viên', 'Cuộc gọi làm phiền không tính phút'],
       cta: 'Dùng thử 14 ngày miễn phí',
     },
     {
-      id: 'proplus', name: 'Bonia Pro+', price: '199.000đ', per: '/tháng', minutes: '200 phút mỗi tháng',
-      points: ['Mọi thứ trong Bonia Pro', 'Nhiều phút hơn cho ngày đông khách'],
+      id: 'proplus', name: 'Bonia Pro+', price: '499.000đ', per: '/tháng', minutes: '200 phút mỗi tháng',
+      points: ['Bao gồm tất cả tính năng của Bonia Pro', 'Chat đa kênh, gom tin nhắn Zalo OA và WhatsApp về một nơi', 'Bonia tự động trả lời tin nhắn 24/7, tối đa 500 khách mỗi tháng'],
       cta: 'Chọn Pro+ trong app',
     },
   ],
