@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nhận cuộc gọi từ Zalo OA với Bonia</title>
+<meta name="description" content="Cách bật cuộc gọi trên trang quản lý Zalo OA để Bonia nghe máy khi khách gọi vào Zalo OA của cơ sở." />
+<meta name="robots" content="noindex" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png" />
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#0d1030;font:17px/26px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:860px;margin:0 auto;padding:28px 20px 72px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:inherit}.brand img{height:32px}
+h1{font-size:32px;line-height:40px;letter-spacing:-.3px;margin:36px 0 8px}
+h2{font-size:21px;line-height:28px;margin:0}
+p{margin:6px 0 0}.soft{color:#454d5b}
+.card{background:#fff;border:1px solid #e6e9f1;border-radius:18px;padding:20px 22px;margin-top:20px}
+.need{margin:10px 0 0;padding:0;list-style:none}.need li{padding:9px 0 9px 28px;position:relative}.need li+li{border-top:1px solid #e9ecf3}
+.need li:before{content:"";position:absolute;left:4px;top:16px;width:12px;height:6px;border-left:2px solid #667080;border-bottom:2px solid #667080;transform:rotate(-45deg)}
+.step{display:flex;gap:14px;align-items:flex-start}.no{flex:none;width:30px;height:30px;border-radius:50%;background:#0d1030;color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center}
+.step>div{flex:1;min-width:0}
+a.go{display:inline-block;margin-top:14px;background:#0d1030;color:#fff;text-decoration:none;font-weight:600;border-radius:14px;padding:12px 20px}
+/* the drawn pages of Zalo */
+.z{margin:16px 0 0;background:#f4f5f7;border:1px solid #dfe3ea;border-radius:12px;padding:16px;font-size:14px;line-height:20px;color:#1f2733;overflow:hidden}
+.z .bar{display:flex;gap:26px;border-bottom:1px solid #dfe3ea;margin:-16px -16px 14px;padding:12px 18px;background:#fff;color:#5b6472;white-space:nowrap;overflow:hidden}.z .bar .on{color:#0068ff;font-weight:600}
+.z .menu{max-width:270px}.z .menu div{padding:9px 14px;border-radius:8px}.z .menu .on{background:#e5efff;color:#0068ff;font-weight:600}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:14px}.tabs span{width:150px;text-align:center;padding:8px 0;border-radius:6px;background:#e9ebef;color:#8a919e;font-weight:600}.tabs .on{background:#0068ff;color:#fff}
+.box{background:#fff;border:1px solid #dfe3ea;border-radius:8px;padding:14px 16px}.line{display:flex;align-items:center;justify-content:space-between;gap:12px}.line+.line{margin-top:14px}
+.sw{flex:none;border-radius:14px;height:26px;padding:0 9px 0 30px;font-size:12px;line-height:26px;color:#fff;background:#6b7280;position:relative}.sw:before{content:"";position:absolute;left:4px;top:4px;width:18px;height:18px;border-radius:50%;background:#fff}
+.sw.on{background:#0068ff;padding:0 30px 0 9px}.sw.on:before{left:auto;right:4px}
+.b{flex:none;border-radius:6px;padding:5px 14px;font-weight:600;color:#0068ff;border:1px solid #0068ff;background:#fff}.b.f{background:#0068ff;color:#fff}
+.t{display:grid;grid-template-columns:1.2fr 1.1fr 1fr auto;gap:14px;margin-top:16px;align-items:start}.t label{display:block;white-space:nowrap;color:#5b6472;font-size:13px;margin-bottom:5px}.t .f{border:1px solid #cfd5df;border-radius:6px;padding:7px 10px;background:#fff;white-space:nowrap}
+.mark{outline:3px solid #ff7a1a;outline-offset:3px;border-radius:6px}
+.foot{display:flex;justify-content:flex-end;gap:14px;margin-top:20px}
+.legend{font-size:14px;line-height:20px;color:#667080;margin-top:10px}
+@media (max-width:640px){h1{font-size:27px;line-height:34px}.card{padding:18px 16px}.t{grid-template-columns:minmax(0,1fr)}.z .bar{gap:18px}.tabs span{width:120px}.z .w{display:none}}
+</style>
+<script async src="/analytics.js"></script>
+</head>
+<body>
+<main>
+  <a class="brand" href="/"><img src="/logo-mark.png" alt="" /><span>Bonia</span></a>
+  <h1>Nhận cuộc gọi từ Zalo OA</h1>
+  <p class="soft">Khi khách gọi vào Zalo OA của cơ sở, Bonia sẽ nghe máy. Bạn nên làm các bước dưới đây trên máy tính, chỉ mất vài phút.</p>
+
+  <section class="card">
+    <h2>Bạn cần có</h2>
+    <ul class="need">
+      <li>Zalo OA doanh nghiệp đã xác thực, dùng gói Tăng trưởng hoặc Toàn diện.</li>
+      <li>Zalo OA đã kết nối trong ứng dụng Bonia.</li>
+      <li>Trong ứng dụng Bonia, vào Cài đặt rồi chọn Cuộc gọi: mục Zalo OA hiện “Cần thiết lập”.</li>
+    </ul>
+  </section>
+
+  <section class="card step"><span class="no">1</span><div>
+    <h2>Mở phần Thiết lập cuộc gọi</h2>
+    <p>Đăng nhập trang quản lý Zalo OA bằng tài khoản quản trị, chọn <b>Quản lý</b>, rồi chọn <b>Thiết lập cuộc gọi</b>. Nếu bạn quản lý nhiều Zalo OA, hãy chọn đúng OA của cơ sở trước.</p>
+    <div class="z" role="img" aria-label="Trang quản lý Zalo OA: Quản lý ở thanh trên, Thiết lập cuộc gọi ở menu bên trái">
+      <div class="bar"><span>Trang chủ</span><span>Chat</span><span class="w">Nội dung</span><span class="w">Khách hàng</span><span class="on mark">Quản lý</span></div>
+      <div class="menu"><div>Trang thông tin OA</div><div>Thiết lập tương tác</div><div class="on mark">Thiết lập cuộc gọi</div><div>Quản lý admin</div></div>
+    </div>
+    <a class="go" href="https://oa.zalo.me/manage/zcc" target="_blank" rel="noopener">Mở trang quản lý Zalo OA</a>
+  </div></section>
+
+  <section class="card step"><span class="no">2</span><div>
+    <h2>Ở tab MCC, tắt gọi thoại</h2>
+    <p>Khi bật MCC, nhân viên nghe cuộc gọi của khách ngay trong Zalo. Zalo chỉ cho dùng MCC hoặc ZCC, nên cần tắt MCC trước. Nếu MCC đang tắt sẵn, bạn bỏ qua bước này.</p>
+    <div class="z" role="img" aria-label="Tab MCC: công tắc gọi thoại ở vị trí Tắt, nút Lưu">
+      <div class="tabs"><span class="on">MCC</span><span>ZCC</span></div>
+      <div class="box"><div class="line"><span>Thiết lập chức năng gọi thoại</span><span class="sw mark">Tắt</span></div><div class="foot"><span class="b f mark">Lưu</span></div></div>
+    </div>
+  </div></section>
+
+  <section class="card step"><span class="no">3</span><div>
+    <h2>Ở tab ZCC, bật gọi thoại và tạo nhánh</h2>
+    <p>Bật gọi thoại rồi bấm <b>Tạo nhánh mới</b>. Nhập tên nhánh, chọn <b>Bonia Chat</b> ở mục Ứng dụng ủy quyền và <b>Bonia</b> ở mục Phân luồng. Bật <b>Hiển thị</b> rồi bấm <b>Lưu</b>. Tên nhánh do bạn tự đặt, khách sẽ thấy tên này khi gọi.</p>
+    <div class="z" role="img" aria-label="Tab ZCC: công tắc gọi thoại Bật, nút Tạo nhánh mới; Tên nhánh Gọi lễ tân, Ứng dụng ủy quyền Bonia Chat, Phân luồng Bonia, Hiển thị Bật, nút Lưu">
+      <div class="tabs"><span>MCC</span><span class="on">ZCC</span></div>
+      <div class="box">
+        <div class="line"><span>Thiết lập chức năng gọi thoại</span><span class="sw on mark">Bật</span></div>
+        <div class="line"><span>Tạo nhánh<span class="w"> cuộc gọi (1/5)</span></span><span class="b mark">Tạo nhánh mới</span></div>
+        <div class="t"><div><label>Tên nhánh</label><div class="f">Gọi lễ tân</div></div><div><label>Ứng dụng ủy quyền</label><div class="f mark">Bonia Chat</div></div><div><label>Phân luồng</label><div class="f mark">Bonia</div></div><div><label>Hiển thị</label><span class="sw on mark" style="display:inline-block">Bật</span></div></div>
+        <div class="foot"><span class="b">Hủy</span><span class="b f mark">Lưu</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="card step"><span class="no">4</span><div>
+    <h2>Gọi thử</h2>
+    <p>Mở Zalo trên điện thoại, vào Zalo OA của cơ sở, bấm biểu tượng gọi rồi chọn nhánh vừa tạo. Khi Bonia đã nghe máy, mục Zalo OA trong ứng dụng Bonia sẽ hiện “Đang bật”.</p>
+  </div></section>
+
+  <section class="card">
+    <h2>Danh sách Ứng dụng ủy quyền đang trống?</h2>
+    <p>Sau khi bạn kết nối Zalo OA với Bonia, có thể mất vài giờ để Bonia Chat xuất hiện trong danh sách này. Bạn quay lại sau, tải lại trang rồi tạo nhánh.</p>
+  </section>
+
+  <section class="card">
+    <h2>Khi muốn tắt</h2>
+    <p>Vào lại <b>Thiết lập cuộc gọi</b>. Ở tab <b>ZCC</b>, tắt gọi thoại rồi bấm Lưu. Nếu muốn nhân viên nghe máy trong Zalo, bật lại gọi thoại ở tab <b>MCC</b>.</p>
+  </section>
+
+  <p class="legend">Giao diện của Zalo có thể hơi khác so với hình minh họa trên trang này.</p>
+</main>
+</body>
+</html>
