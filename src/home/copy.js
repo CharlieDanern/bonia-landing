@@ -125,7 +125,7 @@ export const PRICING = {
     {
       id: 'pro', name: 'Bonia Pro', who: 'Cho cá nhân', price: '99.000đ', per: '/tháng', minutes: '60 phút mỗi tháng',
       badge: 'Dùng thử 14 ngày miễn phí',
-      points: ['12 giọng nói tự nhiên', 'Chọn cách Bonia trả lời khi shipper, ngân hàng hoặc người lạ gọi', 'Bonia dùng thông tin về công việc của bạn để trả lời người gọi', 'Cuộc gọi rác không tính vào số phút'],
+      points: ['12 giọng nói tự nhiên', 'Chọn cách Bonia trả lời khi shipper, ngân hàng hoặc người chào hàng gọi', 'Bonia dùng thông tin về công việc của bạn để trả lời người gọi', 'Cuộc gọi rác không tính vào số phút'],
       cta: 'Dùng thử 14 ngày miễn phí',
     },
     {
@@ -141,7 +141,7 @@ export const PRICING = {
 export const FAQ = [
   { q: 'Tôi có phải đổi số điện thoại không?', a: 'Không. Bonia hoạt động qua tính năng chuyển hướng cuộc gọi có sẵn của nhà mạng, bạn giữ nguyên số đang dùng.' },
   { q: 'Bonia nghe máy lúc nào?', a: 'Khi bạn không bắt máy hoặc từ chối cuộc gọi. Lúc rảnh, bạn vẫn nghe máy như bình thường.' },
-  { q: 'Tôi nên chọn Bonia Pro hay Bonia Pro+?', a: 'Bonia Pro dành cho cá nhân: Bonia nghe máy thay bạn và trả lời theo cách bạn chọn khi shipper, ngân hàng hoặc người lạ gọi. Bonia Pro+ dành cho cửa hàng, cơ sở kinh doanh: Bonia trả lời khách hàng theo bảng giá và thông tin của cơ sở, nhận đặt lịch và trả lời tin nhắn.' },
+  { q: 'Tôi nên chọn Bonia Pro hay Bonia Pro+?', a: 'Bonia Pro dành cho cá nhân: Bonia nghe máy thay bạn và trả lời theo cách bạn chọn khi shipper, ngân hàng hoặc người chào hàng gọi. Bonia Pro+ dành cho cửa hàng, cơ sở kinh doanh: Bonia trả lời khách hàng theo bảng giá và thông tin của cơ sở, nhận đặt lịch và trả lời tin nhắn.' },
   { q: 'Bonia có tự nhận lịch, chốt đơn thay tôi không?', a: 'Bạn chọn. Thông thường, Bonia ghi lại yêu cầu của khách hàng rồi báo để bạn xác nhận. Với Bonia Pro+, bạn có thể cho phép Bonia xác nhận ngay với khách hàng.' },
   { q: 'Dùng được trên điện thoại nào?', a: 'iPhone và Android dùng SIM Việt Nam.' },
   { q: 'Hết 14 ngày dùng thử thì sao?', a: 'Gói bạn chọn tự gia hạn qua App Store hoặc Google Play: Bonia Pro 99.000đ/tháng, Bonia Pro+ 499.000đ/tháng. Hủy ít nhất 24 giờ trước khi hết dùng thử thì không phát sinh phí, và bạn tiếp tục dùng gói Miễn phí.' },
