@@ -37,7 +37,7 @@ export const T = {
     ],
     switchLabel: 'Chuyển hướng cuộc gọi',
   },
-  pricing: ['Bắt đầu miễn phí.', 'Nâng cấp Bonia Pro khi sẵn sàng.'],
+  pricing: ['Bắt đầu miễn phí.', 'Nâng cấp khi sẵn sàng.'],
   final: 'Biến Bonia thành lễ\u00a0tân chuyên\u00a0nghiệp ngay hôm\u00a0nay',
   // the founder's own number (2026-12-10), the same one the live support page lists as "Điện thoại / Zalo"
   help: { text: 'Cần hướng dẫn cài đặt hoặc hỗ trợ?', cta: 'Nhắn Zalo', number: '0909 291 268', href: 'https://zalo.me/0909291268' },
@@ -262,6 +262,7 @@ const pricing = `
       <article class="g-card plan${p.featured ? ' plan--pro' : ''}">
         ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
         <h3>${p.name}</h3>
+        ${p.who ? `<p class="who">${p.who}</p>` : ''}
         <p class="price"><b>${p.price}</b><span>${p.per}</span></p>
         <p class="mins">${p.minutes}</p>
         <ul>${p.points.map((x) => `<li>${I('<path d="M5 12.5l4.2 4L19 7"/>')}${x}</li>`).join('')}</ul>
