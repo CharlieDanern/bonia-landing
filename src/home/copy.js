@@ -45,8 +45,8 @@ export const HERO = {
   },
   sub: 'Trợ lý AI nghe điện thoại cho công việc của bạn. Khi bạn bận hoặc nhỡ máy, Bonia nghe thay, hỏi khách cần gì và báo lại cho bạn ngay sau cuộc gọi.',
   subShort: 'Khi bạn bận hoặc nhỡ máy, Bonia nghe thay, hỏi khách cần gì và báo lại cho bạn.',
-  points: ['Giữ nguyên số điện thoại đang dùng', 'Dùng thử 14 ngày miễn phí', 'iPhone và Android'],
-  cta: 'Dùng thử 14 ngày miễn phí',
+  points: ['Giữ nguyên số điện thoại đang dùng', 'Dùng thử 7 ngày miễn phí', 'iPhone và Android'],
+  cta: 'Dùng thử 7 ngày miễn phí',
   ctaNote: 'Sau đó từ 99.000đ/tháng',
   // The two small text blocks the reference layout pins at the top left and the bottom right.
   noteLeft: 'Trợ lý AI nghe điện thoại cho công việc của bạn',
@@ -124,18 +124,18 @@ export const PRICING = {
     // Two plans for two kinds of owners (founder 2026-12-30); the words are the app's (Gói Bonia). This page speaks to shops: Pro+ stands out.
     {
       id: 'pro', name: 'Bonia Pro', who: 'Cho cá nhân', price: '99.000đ', per: '/tháng', minutes: '60 phút mỗi tháng',
-      badge: 'Dùng thử 14 ngày miễn phí',
+      badge: 'Dùng thử 7 ngày miễn phí',
       points: ['12 giọng nói tự nhiên', 'Chọn cách Bonia trả lời khi shipper, ngân hàng hoặc người chào hàng gọi', 'Bonia dùng thông tin về công việc của bạn để trả lời người gọi', 'Cuộc gọi rác không tính vào số phút'],
-      cta: 'Dùng thử 14 ngày miễn phí',
+      cta: 'Dùng thử 7 ngày miễn phí',
     },
     {
       id: 'proplus', name: 'Bonia Pro+', who: 'Cho cửa hàng, cơ sở kinh doanh', price: '499.000đ', per: '/tháng', minutes: '200 phút mỗi tháng', featured: true,
-      badge: 'Dùng thử 14 ngày miễn phí',
+      badge: 'Dùng thử 7 ngày miễn phí',
       points: ['Trả lời khách hàng theo bảng giá và thông tin của cơ sở', 'Nhận đặt lịch, đặt phòng, đặt hàng theo ý bạn', 'Chuyển máy cho nhân viên khi khách hàng cần', 'Gom tin nhắn Zalo OA và WhatsApp về một nơi', 'Tự động trả lời tin nhắn 24/7, tối đa 500 khách mỗi tháng', 'Cuộc gọi rác không tính vào số phút'],
-      cta: 'Dùng thử 14 ngày miễn phí',
+      cta: 'Dùng thử 7 ngày miễn phí',
     },
   ],
-  fine: 'Mua trong ứng dụng qua App Store hoặc Google Play. Hủy ít nhất 24 giờ trước khi hết 14 ngày dùng thử để tránh phát sinh phí. Nhà mạng có thể tính phí chuyển hướng cuộc gọi theo gói cước của bạn.',
+  fine: 'Mua trong ứng dụng qua App Store hoặc Google Play. Hủy ít nhất 24 giờ trước khi hết 7 ngày dùng thử để tránh phát sinh phí. Nhà mạng có thể tính phí chuyển hướng cuộc gọi theo gói cước của bạn.',
 }
 
 export const FAQ = [
@@ -144,10 +144,10 @@ export const FAQ = [
   { q: 'Tôi nên chọn Bonia Pro hay Bonia Pro+?', a: 'Bonia Pro dành cho cá nhân: Bonia nghe máy thay bạn và trả lời theo cách bạn chọn khi shipper, ngân hàng hoặc người chào hàng gọi. Bonia Pro+ dành cho cửa hàng, cơ sở kinh doanh: Bonia trả lời khách hàng theo bảng giá và thông tin của cơ sở, nhận đặt lịch và trả lời tin nhắn.' },
   { q: 'Bonia có tự nhận lịch, chốt đơn thay tôi không?', a: 'Bạn chọn. Thông thường, Bonia ghi lại yêu cầu của khách hàng rồi báo để bạn xác nhận. Với Bonia Pro+, bạn có thể cho phép Bonia xác nhận ngay với khách hàng.' },
   { q: 'Dùng được trên điện thoại nào?', a: 'iPhone và Android dùng SIM Việt Nam.' },
-  { q: 'Hết 14 ngày dùng thử thì sao?', a: 'Gói bạn chọn tự gia hạn qua App Store hoặc Google Play: Bonia Pro 99.000đ/tháng, Bonia Pro+ 499.000đ/tháng. Hủy ít nhất 24 giờ trước khi hết dùng thử thì không phát sinh phí, và bạn tiếp tục dùng gói Miễn phí.' },
+  { q: 'Hết 7 ngày dùng thử thì sao?', a: 'Gói bạn chọn tự gia hạn qua App Store hoặc Google Play: Bonia Pro 99.000đ/tháng, Bonia Pro+ 499.000đ/tháng. Hủy ít nhất 24 giờ trước khi hết dùng thử thì không phát sinh phí, và bạn tiếp tục dùng gói Miễn phí.' },
 ]
 
 export const FINAL = {
   title: 'Để Bonia nghe máy từ hôm nay.',
-  lines: ['Dùng thử 14 ngày miễn phí.', 'Giữ nguyên số điện thoại đang sử dụng.'],
+  lines: ['Dùng thử 7 ngày miễn phí.', 'Giữ nguyên số điện thoại đang sử dụng.'],
 }
