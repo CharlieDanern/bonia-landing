@@ -124,13 +124,13 @@ export const PRICING = {
     },
     // Two plans for two kinds of owners (founder 2026-12-30); the words are the app's (Gói Bonia). This page speaks to shops: Pro+ stands out.
     {
-      id: 'pro', name: 'Bonia Pro', who: 'Cho cá nhân', price: '99.000đ', per: '/tháng', minutes: '60 phút mỗi tháng',
+      id: 'pro', name: 'Bonia Pro', who: 'Cho cá nhân, chỉ nghe điện thoại', price: '99.000đ', per: '/tháng', minutes: '60 phút mỗi tháng',
       badge: 'Dùng thử 7 ngày miễn phí',
       points: ['12 giọng nói tự nhiên', 'Chọn cách Bonia trả lời khi shipper, ngân hàng hoặc người chào hàng gọi', 'Bonia dùng thông tin về công việc của bạn để trả lời người gọi', 'Cuộc gọi rác không tính vào số phút'],
       cta: 'Dùng thử 7 ngày miễn phí',
     },
     {
-      id: 'proplus', name: 'Bonia Pro+', who: 'Cho cửa hàng, cơ sở kinh doanh', price: '499.000đ', per: '/tháng', minutes: '200 phút mỗi tháng', featured: true,
+      id: 'proplus', name: 'Bonia Pro+', who: 'Cho cơ sở kinh doanh, nghe điện thoại và trả lời tin nhắn', price: '499.000đ', per: '/tháng', minutes: '200 phút mỗi tháng', featured: true,
       badge: 'Dùng thử 7 ngày miễn phí',
       points: ['Trả lời khách hàng theo bảng giá và thông tin của cơ sở', 'Nhận đặt lịch, đặt phòng, đặt hàng theo ý bạn', 'Chuyển máy cho nhân viên khi khách hàng cần', 'Gom tin nhắn Zalo OA và WhatsApp về một nơi', 'Tự động trả lời tin nhắn 24/7, tối đa 500 khách mỗi tháng', 'Cuộc gọi rác không tính vào số phút'],
       cta: 'Dùng thử 7 ngày miễn phí',

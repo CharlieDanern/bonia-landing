@@ -4,11 +4,12 @@
   "name": "Khách sạn, homestay, villa",
   "chip": "Khách sạn, homestay",
   "shop": "Nhà Gió Homestay",
-  "questions": [
-   "Cuối tuần này còn phòng đôi không em?",
+  "asks": [
    "Villa giá bao nhiêu một đêm?",
-   "Cho anh đặt phòng thứ bảy, 4 người"
+   "Mình tới trễ khoảng 10 giờ tối có nhận phòng được không?"
   ],
+  "book": "Cho anh đặt một phòng đôi tối thứ bảy này",
+  "me": "Anh tên Minh, 2 khách, ở một đêm",
   "info": "## Giới thiệu\n- Nhà Gió Homestay nằm gần biển, cách bãi tắm 300 m, có hồ bơi chung và sân vườn.\n- Có 3 phòng đôi và 7 villa.\n## Loại phòng và giá\n- Phòng đôi, 2 khách: 900.000 đồng một đêm.\n- Villa 2 phòng ngủ, tối đa 5 khách: 2.400.000 đồng một đêm.\n- Villa 3 phòng ngủ, tối đa 8 khách: 3.200.000 đồng một đêm.\n- Đêm thứ sáu và thứ bảy cộng 20%. Giá đã gồm bữa sáng.\n- Lễ, Tết có giá riêng, người phụ trách báo lại.\n## Đặt phòng, đặt cọc\n- Đặt cọc 50% để giữ phòng, phần còn lại trả khi nhận phòng.\n## Giờ nhận, trả phòng\n- Nhận phòng từ 14:00, trả phòng trước 12:00.\n- Nhận sớm hoặc trả muộn: tùy phòng trống hôm đó.\n## Địa chỉ và gửi xe\n- 12 Đường Hoa Muống Biển, Phan Thiết. Ô tô, xe máy để trong sân, không tính phí.\n## Quy định và giới hạn\n- Được nấu ăn và nướng BBQ ở villa; phòng đôi không có bếp.\n- Nhận thú cưng dưới 10 kg, phụ thu 200.000 đồng một đêm.\n- Giữ yên tĩnh sau 22:00. Hồ bơi mở 6:00 đến 21:00.\n## Dịch vụ thêm\n- Thuê xe máy 150.000 đồng một ngày. Set BBQ tại villa 250.000 đồng một người, đặt trước 3 tiếng.\n## Đổi và hủy\n- Hủy ít nhất 3 ngày trước ngày nhận phòng: hoàn đủ tiền cọc. Hủy trễ hơn thì không hoàn cọc, nhưng được dời ngày một lần."
  },
  {
@@ -16,11 +17,12 @@
   "name": "Nhà hàng, quán ăn, cà phê",
   "chip": "Nhà hàng, quán ăn",
   "shop": "Bếp Nhà Sen",
-  "questions": [
-   "Tối nay còn bàn 6 người không em?",
-   "Quán có món chay không?",
-   "Lẩu giá bao nhiêu vậy?"
+  "asks": [
+   "Lẩu giá bao nhiêu vậy em?",
+   "Có chỗ đậu xe hơi không em?"
   ],
+  "book": "Đặt giúp chị bàn 6 người, 7 giờ tối mai",
+  "me": "Chị tên Lan",
   "info": "## Giới thiệu\n- Bếp Nhà Sen bán món Huế, có 80 chỗ ngồi và 2 phòng riêng.\n## Thực đơn và giá\n- Bún bò Huế đặc biệt: 75.000 đồng. Cơm hến: 55.000 đồng. Bánh khoái: 65.000 đồng.\n- Bánh bèo chén, 10 chén: 60.000 đồng. Gỏi ngó sen tôm thịt: 120.000 đồng.\n- Lẩu cá kèo, 2 đến 3 người ăn: 320.000 đồng.\n- Món chay: bún Huế chay 60.000 đồng, đậu hũ non sốt nấm 85.000 đồng.\n- Chè hạt sen long nhãn: 35.000 đồng.\n## Giờ mở cửa\n- 10:00 đến 14:00 và 17:00 đến 22:00 mỗi ngày, kể cả chủ nhật.\n## Địa chỉ và gửi xe\n- 18 Đường Hoa Súng, Quận 3. Xe máy để trước quán, ô tô gửi bãi đối diện.\n## Cách đặt bàn, đặt món\n- Nhận đặt bàn trước. Quán giữ bàn tối đa 15 phút sau giờ hẹn.\n## Phòng riêng và tiệc\n- Mỗi phòng riêng tối đa 12 khách, không tính phí phòng, gọi món tối thiểu 2.000.000 đồng.\n- Nhóm từ 10 người nên đặt trước một ngày.\n## Giao hàng, mang về\n- Nhận đặt món mang về. Giao trong 5 km, phí 20.000 đồng, đơn từ 150.000 đồng.\n## Thanh toán, đặt cọc\n- Tiền mặt, chuyển khoản hoặc thẻ. Tiệc phòng riêng cọc 500.000 đồng.\n## Không gian, tiện ích\n- Có ghế cho em bé, có phòng máy lạnh."
  },
  {
@@ -28,11 +30,12 @@
   "name": "Spa, tóc, nail",
   "chip": "Spa, tóc, nail",
   "shop": "Spa Tâm An",
-  "questions": [
+  "asks": [
    "Gội đầu dưỡng sinh bao nhiêu tiền em?",
-   "Chiều mai 3 giờ còn chỗ không?",
    "Bầu 5 tháng có massage được không?"
   ],
+  "book": "Đặt cho chị gội đầu 3 giờ chiều mai nha",
+  "me": "Chị tên Lan, đi một mình",
   "info": "## Giới thiệu\n- Spa Tâm An chăm sóc da mặt, gội đầu dưỡng sinh, massage, làm tóc và nail, có phòng riêng cho khách nữ.\n## Dịch vụ và giá\n- Gội đầu dưỡng sinh 45 phút: 120.000 đồng. Massage cổ vai gáy 45 phút: 180.000 đồng.\n- Chăm sóc da mặt 60 phút: 250.000 đồng. Chăm sóc da mụn 75 phút: 450.000 đồng.\n- Massage body 90 phút: 480.000 đồng. Massage chân 60 phút: 220.000 đồng.\n- Cắt tóc nữ: 120.000 đồng. Uốn hoặc nhuộm: từ 600.000 đồng, tùy độ dài tóc.\n- Sơn gel tay: 150.000 đồng. Cắt da, làm móng tay chân: 120.000 đồng.\n## Giờ mở cửa\n- 9:00 đến 21:00 hằng ngày, nhận khách cuối lúc 19:30.\n## Địa chỉ và gửi xe\n- 45 Đường Hoa Mẫu, Quận 3. Xe máy để trước cửa, ô tô gửi bãi cách 50 m.\n## Cách đặt lịch\n- Nên đặt trước ít nhất 2 tiếng. Nhóm từ 4 người đặt trước một ngày.\n- Đến trễ quá 15 phút có thể phải dời lịch.\n## Ưu đãi, thẻ và gói\n- Gói gội đầu dưỡng sinh 10 buổi: 1.000.000 đồng, dùng trong 6 tháng.\n## Quy định và giới hạn\n- Khách đang mang thai: nhận gội đầu và chăm sóc da mặt, không nhận massage body.\n- Khách bị dị ứng hoặc đang điều trị da: báo trước để kỹ thuật viên tư vấn.\n## Thanh toán, đặt cọc\n- Tiền mặt hoặc chuyển khoản. Không cần cọc.\n## Đổi và hủy\n- Đổi hoặc hủy lịch báo trước 2 tiếng."
  },
  {
@@ -40,11 +43,12 @@
   "name": "Nha khoa",
   "chip": "Nha khoa",
   "shop": "Nha khoa Nụ Cười Mới",
-  "questions": [
+  "asks": [
    "Cạo vôi răng bao nhiêu em?",
-   "Anh đang đau răng, giờ qua được không?",
    "Nhổ răng khôn có đau không, giá sao?"
   ],
+  "book": "Cho anh hẹn cạo vôi 9 giờ sáng thứ bảy",
+  "me": "Anh tên Minh",
   "info": "## Giới thiệu\n- Nha khoa Nụ Cười Mới khám và điều trị răng cho người lớn và trẻ em, 4 ghế nha, 3 bác sĩ.\n## Dịch vụ và giá\n- Khám và tư vấn: miễn phí. Chụp phim toàn hàm: 150.000 đồng.\n- Cạo vôi, đánh bóng: 200.000 đồng.\n- Trám răng: 300.000 đến 500.000 đồng một răng.\n- Nhổ răng khôn: 1.500.000 đến 3.000.000 đồng, tùy độ khó.\n- Tẩy trắng tại phòng khám: 2.500.000 đồng.\n- Niềng răng mắc cài kim loại: từ 30.000.000 đồng. Trồng răng implant: từ 15.000.000 đồng một trụ.\n- Giá chính xác bác sĩ báo sau khi khám.\n## Giờ mở cửa\n- Thứ hai đến thứ bảy 8:00 đến 20:00, chủ nhật 8:00 đến 12:00.\n## Địa chỉ và gửi xe\n- 210 Đường Hoa Sữa, Quận 3. Xe máy gửi miễn phí, ô tô đậu trước cửa.\n## Cách đặt lịch\n- Đặt trước để không phải chờ. Không đặt vẫn khám, theo thứ tự đến.\n## Bác sĩ và lịch khám\n- Bác sĩ Khoa niềng răng, khám thứ ba, thứ năm, thứ bảy. Bác sĩ Hà khám răng trẻ em và khám tổng quát, cả tuần. Bác sĩ Bảo làm implant và nhổ răng khôn, thứ hai đến thứ sáu.\n## Thanh toán, trả góp\n- Tiền mặt, chuyển khoản, thẻ. Niềng răng và implant được chia nhiều đợt.\n## Ca gấp và ngoài giờ\n- Đang đau răng thì mời đến ngay trong giờ mở cửa, không cần hẹn.\n- Sưng mặt, sốt cao hoặc chảy máu không cầm: khuyên khách đến bệnh viện gần nhất ngay."
  },
  {
@@ -52,11 +56,12 @@
   "name": "Phòng khám",
   "chip": "Phòng khám",
   "shop": "Phòng khám Cây Bàng",
-  "questions": [
-   "Bé nhà chị sốt, tối nay có bác sĩ không?",
+  "asks": [
    "Khám tổng quát giá bao nhiêu?",
    "Phòng khám có nhận bảo hiểm y tế không?"
   ],
+  "book": "Đặt lịch khám cho bé nhà chị 9 giờ sáng mai",
+  "me": "Chị tên Lan, bé tên Bin, bị ho hai hôm nay",
   "info": "## Giới thiệu\n- Phòng khám Cây Bàng khám nội tổng quát, nhi và tai mũi họng.\n## Dịch vụ và giá\n- Khám nội hoặc nhi: 200.000 đồng. Khám tai mũi họng có nội soi: 350.000 đồng.\n- Siêu âm bụng: 250.000 đồng. Xét nghiệm máu cơ bản: 300.000 đồng.\n- Gói khám tổng quát người lớn: 1.200.000 đồng, khoảng 2 tiếng.\n## Giờ mở cửa\n- Thứ hai đến thứ bảy 7:00 đến 11:30 và 16:30 đến 20:30. Chủ nhật nghỉ.\n## Địa chỉ và gửi xe\n- 77 Đường Hoa Phượng, quận Hải Châu, Đà Nẵng. Xe máy gửi miễn phí, ô tô đậu lề đường bên phải.\n## Cách đặt lịch\n- Đặt hẹn trước hoặc đến lấy số. Gói khám tổng quát cần nhịn ăn 8 tiếng, nên đến buổi sáng.\n## Bác sĩ và lịch khám\n- Bác sĩ Lan khám nhi, thứ hai đến thứ bảy. Bác sĩ Vinh khám nội, buổi sáng. Bác sĩ Quý khám tai mũi họng, buổi chiều tối.\n## Thanh toán, bảo hiểm\n- Tiền mặt, chuyển khoản. Không nhận bảo hiểm y tế nhà nước; có xuất hóa đơn để khách tự gửi bảo hiểm tư nhân.\n## Kết quả, tái khám\n- Kết quả xét nghiệm có trong ngày. Tái khám trong 7 ngày không tính tiền khám.\n## Ca gấp và ngoài giờ\n- Phòng khám không cấp cứu. Khó thở, co giật, đau ngực, chảy máu nhiều: khuyên khách gọi 115 hoặc đến bệnh viện ngay.\n- Không tư vấn thuốc và liều dùng qua điện thoại hay tin nhắn."
  },
  {
@@ -64,11 +69,12 @@
   "name": "Cửa hàng, bán hàng online",
   "chip": "Cửa hàng, bán online",
   "shop": "Tiệm hoa Mây",
-  "questions": [
-   "Bó hoa sinh nhật khoảng 500 nghìn có không em?",
+  "asks": [
    "Giao trong chiều nay kịp không?",
    "Phí giao hàng sao em?"
   ],
+  "book": "Đặt một bó hoa sinh nhật khoảng 500 nghìn, chiều mai chị ghé lấy",
+  "me": "Chị tên Lan, chị nhận luôn, hoa tông hồng nha",
   "info": "## Giới thiệu\n- Tiệm hoa Mây làm bó hoa, giỏ hoa, lẵng khai trương và hoa cưới.\n## Mặt hàng và giá\n- Bó hoa: từ 250.000 đồng. Bó hoa hồng 20 bông: 450.000 đồng. Bó hoa hướng dương: 380.000 đồng.\n- Giỏ hoa: từ 500.000 đồng. Lẵng khai trương: từ 900.000 đồng.\n- Hoa cầm tay cô dâu: từ 700.000 đồng. Trang trí xe hoa: từ 1.500.000 đồng.\n- Thiệp viết tay: tặng kèm.\n## Giờ mở cửa\n- 7:30 đến 21:00 mỗi ngày.\n## Địa chỉ và gửi xe\n- 30 Đường Hoa Giấy, quận Sơn Trà, Đà Nẵng. Có chỗ để xe trước tiệm.\n## Cách đặt hàng\n- Đơn thường đặt trước 2 tiếng. Lẵng khai trương và hoa cưới đặt trước 2 ngày.\n- Khách cho biết dịp tặng, tầm giá và màu thích, tiệm phối theo hoa có trong ngày.\n## Giao hàng và phí giao\n- Giao trong Đà Nẵng: 5 km đầu miễn phí, xa hơn 20.000 đồng. Chưa giao đi tỉnh khác.\n## Thanh toán, đặt cọc\n- Chuyển khoản trước hoặc trả khi nhận; đơn từ 1.000.000 đồng cọc 50%.\n## Đổi trả và bảo hành\n- Hoa dập hoặc héo khi nhận: báo trong 2 tiếng để tiệm đổi."
  },
  {
@@ -76,11 +82,12 @@
   "name": "Sửa chữa, lắp đặt tại nhà",
   "chip": "Sửa chữa tại nhà",
   "shop": "Điện lạnh Tư Mát",
-  "questions": [
-   "Máy lạnh nhà anh chảy nước, qua coi được không?",
+  "asks": [
    "Vệ sinh máy lạnh bao nhiêu một cái?",
    "Tối nay có thợ không em?"
   ],
+  "book": "Máy lạnh nhà anh chảy nước, 9 giờ sáng mai qua coi giúp anh",
+  "me": "Anh tên Minh, 12 đường Hoa Sứ, Thủ Đức",
   "info": "## Giới thiệu\n- Điện lạnh Tư Mát sửa và lắp máy lạnh, tủ lạnh, máy giặt tại nhà.\n## Việc nhận, không nhận\n- Nhận máy lạnh treo tường và âm trần, tủ lạnh, máy giặt, máy nước nóng. Không nhận sửa ti vi, máy tính.\n## Dịch vụ và giá\n- Vệ sinh máy lạnh treo tường: 180.000 đồng một máy; từ 3 máy còn 150.000 đồng một máy.\n- Nạp thêm gas: từ 150.000 đồng. Lắp máy lạnh mới: từ 350.000 đồng, chưa gồm vật tư.\n- Vệ sinh máy giặt: 250.000 đồng cửa trên, 400.000 đồng cửa trước.\n## Kiểm tra và báo giá\n- Đến kiểm tra 80.000 đồng; sửa thì không tính tiền kiểm tra. Báo giá trước, khách đồng ý mới làm.\n## Khu vực phục vụ\n- Thủ Đức, Bình Thạnh, Gò Vấp, Phú Nhuận. Nơi khác thì hỏi lại thợ.\n## Giờ làm, việc gấp\n- 7:30 đến 18:00 cả tuần. Sau 18:00 chỉ nhận việc gấp, cộng 100.000 đồng, tùy thợ còn trống.\n## Cách đặt lịch\n- Thường có thợ trong ngày nếu đặt trước 15:00. Thợ gọi trước khi đến khoảng 30 phút.\n## Bảo hành\n- Sửa chữa bảo hành 3 tháng, linh kiện thay mới 6 tháng.\n## Thanh toán, đặt cọc\n- Trả sau khi làm xong, tiền mặt hoặc chuyển khoản. Không cần cọc."
  },
  {
@@ -88,11 +95,12 @@
   "name": "Garage, sửa xe, rửa xe",
   "chip": "Garage, sửa xe",
   "shop": "Garage Út Lực",
-  "questions": [
-   "Xe anh chết máy giữa đường, có cứu hộ không?",
+  "asks": [
    "Thay nhớt xe 7 chỗ bao nhiêu?",
-   "Sáng mai mang xe qua kiểm tra phanh được không?"
+   "Xe anh chết máy giữa đường, có cứu hộ không?"
   ],
+  "book": "9 giờ sáng mai anh mang xe qua kiểm tra phanh nha",
+  "me": "Anh tên Minh, xe Vios",
   "info": "## Giới thiệu\n- Garage Út Lực bảo dưỡng, sửa chữa ô tô từ 4 đến 16 chỗ và rửa xe.\n## Loại xe nhận làm\n- Nhận xe Nhật, Hàn, Mỹ. Xe điện và xe Đức thì hỏi lại thợ.\n## Dịch vụ, phụ tùng và giá\n- Rửa xe, hút bụi: 120.000 đồng xe 5 chỗ, 150.000 đồng xe 7 chỗ.\n- Thay nhớt và lọc nhớt: từ 750.000 đồng xe 5 chỗ, từ 950.000 đồng xe 7 chỗ.\n- Vá lốp: 50.000 đồng một lỗ. Vệ sinh dàn lạnh: từ 800.000 đồng.\n- Thay má phanh trước: từ 900.000 đồng. Thay ắc quy: từ 1.400.000 đồng.\n## Kiểm tra và báo giá\n- Kiểm tra tổng quát miễn phí, khoảng 30 phút. Báo giá trước, khách đồng ý mới làm.\n## Giờ mở cửa\n- 7:30 đến 18:00, thứ hai đến thứ bảy. Chủ nhật làm buổi sáng.\n## Địa chỉ và gửi xe\n- 156 Đường Hoa Mai, thành phố Biên Hòa. Sân chờ được khoảng 8 xe, có phòng chờ máy lạnh.\n## Cách đặt lịch\n- Nên hẹn trước nửa ngày. Việc nhỏ đến là làm.\n## Cứu hộ, sửa tận nơi\n- Cứu hộ trong Biên Hòa cả ngày lẫn đêm: câu bình ắc quy từ 250.000 đồng, kéo xe từ 600.000 đồng trong 10 km.\n## Bảo hành\n- Phụ tùng thay mới bảo hành 6 tháng hoặc 10.000 km, tùy mốc nào đến trước.\n## Thanh toán, đặt cọc\n- Tiền mặt, chuyển khoản, thẻ."
  },
  {
@@ -100,11 +108,12 @@
   "name": "Vận chuyển hàng, chuyển nhà",
   "chip": "Chuyển nhà, chở hàng",
   "shop": "Chuyển nhà Kiến Nhỏ",
-  "questions": [
+  "asks": [
    "Chuyển phòng trọ từ Cầu Giấy qua Hà Đông bao nhiêu?",
-   "Giá có gồm bốc xếp không em?",
-   "Chủ nhật này có xe không?"
+   "Giá có gồm bốc xếp không em?"
   ],
+  "book": "Đặt xe chuyển phòng trọ từ Cầu Giấy qua Hà Đông, 8 giờ sáng chủ nhật",
+  "me": "Anh tên Minh, đồ gọn, cả hai nơi đều ở tầng 2",
   "info": "## Giới thiệu\n- Chuyển nhà Kiến Nhỏ chuyển phòng trọ, nhà ở, văn phòng và chở hàng bằng xe tải nhỏ.\n## Dịch vụ và giá cước\n- Chuyển phòng trọ, xe 500 kg: 450.000 đồng trong 5 km đầu, sau đó 15.000 đồng một km.\n- Chuyển nhà trọn gói, xe 1,5 tấn: từ 1.800.000 đồng, gồm đóng gói và 3 người bốc xếp.\n- Thuê xe tải 1 tấn có tài xế: 600.000 đồng trong 10 km đầu, sau đó 18.000 đồng một km.\n## Địa chỉ, nơi nhận hàng\n- Đến tận nhà lấy đồ. Văn phòng ở 9 Đường Hoa Gạo, quận Thanh Xuân, Hà Nội.\n## Tuyến, khu vực nhận chở\n- Nội thành và ngoại thành Hà Nội; đi tỉnh trong bán kính 150 km thì báo giá riêng.\n## Giờ mở cửa\n- 6:00 đến 21:00 cả tuần, kể cả chủ nhật.\n## Giá gồm gì, phụ phí\n- Phòng trọ: giá gồm xe và tài xế phụ bốc xếp. Cần thêm người bốc xếp thì 250.000 đồng một người.\n- Không có thang máy: cộng 50.000 đồng một tầng. Tháo lắp máy lạnh: 400.000 đồng một bộ.\n## Cách đặt xe, gửi hàng\n- Đặt trước một ngày. Cuối tháng và cuối tuần nên đặt trước 3 ngày.\n- Nhà nhiều đồ: nhân viên đến xem và báo giá trước, miễn phí.\n## Quy định và giới hạn\n- Không chở hàng cấm, chất dễ cháy, tiền và trang sức.\n## Thanh toán, đặt cọc\n- Cọc 200.000 đồng để giữ xe, còn lại trả khi xong.\n## Đền bù, khiếu nại\n- Đồ hư do bốc xếp: bên em sửa hoặc đền theo giá trị còn lại."
  },
  {
@@ -112,11 +121,12 @@
   "name": "Nhà xe, thuê xe, du lịch",
   "chip": "Nhà xe, thuê xe, tour",
   "shop": "Xe du lịch Cánh Diều",
-  "questions": [
+  "asks": [
    "Thuê xe 7 chỗ đi Vũng Tàu trong ngày bao nhiêu?",
-   "Giá có gồm cầu đường không em?",
-   "Đón sân bay lúc 11 giờ đêm được không?"
+   "Giá có gồm cầu đường không em?"
   ],
+  "book": "Đặt xe 7 chỗ đi Vũng Tàu trong ngày, 7 giờ sáng thứ bảy",
+  "me": "Anh tên Minh, đi 6 người, đón ở Quận 7",
   "info": "## Giới thiệu\n- Xe du lịch Cánh Diều cho thuê xe 4, 7 và 16 chỗ có tài xế, nhận đưa đón sân bay.\n## Xe, tour và giá\n- Đón hoặc tiễn sân bay Tân Sơn Nhất: xe 4 chỗ 300.000 đồng, xe 7 chỗ 350.000 đồng, trong 20 km.\n- Đi Vũng Tàu trong ngày: xe 4 chỗ 1.600.000 đồng, 7 chỗ 1.800.000 đồng, 16 chỗ 2.500.000 đồng.\n- Đi Đà Lạt 3 ngày 2 đêm: xe 7 chỗ 6.500.000 đồng, 16 chỗ 8.500.000 đồng.\n- Lễ, Tết giá khác, người phụ trách báo lại.\n## Giờ mở cửa\n- Nhận đặt xe 6:00 đến 22:00. Xe chạy cả ngày lẫn đêm.\n## Giấy tờ và quy định\n- Không cho thuê xe tự lái. Không hút thuốc trên xe. Thú cưng để trong lồng.\n## Cách đặt xe, đặt tour\n- Đặt trước ít nhất 3 tiếng; đi tỉnh đặt trước một ngày.\n## Đón khách, giao xe\n- Đón tận nơi trong TP. HCM. Tài xế gọi trước giờ đón 30 phút.\n- Chuyến bay trễ: chờ miễn phí 60 phút.\n## Giá gồm gì, phụ phí\n- Giá gồm xăng, phí cầu đường và tài xế. Đi qua đêm thêm 300.000 đồng một đêm tiền ăn nghỉ của tài xế.\n- Sau 22:00 cộng 100.000 đồng một chuyến.\n## Thanh toán, đặt cọc\n- Cọc 30%, còn lại trả tài xế. Có xuất hóa đơn.\n## Đổi và hủy\n- Hủy trước giờ đón ít nhất 24 tiếng: hoàn đủ tiền cọc. Trễ hơn thì không hoàn cọc."
  },
  {
@@ -124,11 +134,12 @@
   "name": "Lớp học, trung tâm",
   "chip": "Lớp học, trung tâm",
   "shop": "Tiếng Anh Hạt Dẻ",
-  "questions": [
-   "Bé 6 tuổi học lớp nào em?",
+  "asks": [
    "Học phí một khóa bao nhiêu?",
-   "Có cho học thử không?"
+   "Bé 6 tuổi học lớp nào em?"
   ],
+  "book": "Đăng ký cho bé 6 tuổi học thử sáng thứ bảy",
+  "me": "Chị tên Lan, bé tên Bin",
   "info": "## Giới thiệu\n- Tiếng Anh Hạt Dẻ dạy tiếng Anh cho trẻ 4 đến 15 tuổi, mỗi lớp tối đa 12 bé.\n## Khóa học, lịch, học phí\n- Mầm non, 4 đến 6 tuổi: 24 buổi 3.600.000 đồng, học thứ hai và thứ tư, 17:30 đến 19:00.\n- Tiểu học, 6 đến 11 tuổi: 24 buổi 4.200.000 đồng, học thứ ba và thứ năm, 18:00 đến 19:30.\n- Cuối tuần, 6 đến 11 tuổi: 24 buổi 4.400.000 đồng, sáng thứ bảy và chủ nhật, 8:30 đến 10:00.\n- Trung học cơ sở, 11 đến 15 tuổi: 24 buổi 4.800.000 đồng, học thứ sáu 18:00 và chiều chủ nhật 15:00.\n- Giáo trình: 350.000 đồng một khóa.\n## Giờ mở cửa\n- Thứ hai đến thứ sáu 14:00 đến 20:30, thứ bảy và chủ nhật 8:00 đến 17:00.\n## Địa chỉ và gửi xe\n- 52 Đường Hoa Cúc, quận Ninh Kiều, Cần Thơ. Có sân để xe, có bảo vệ.\n## Đăng ký và học thử\n- Kiểm tra trình độ và học thử một buổi miễn phí, hẹn trước một ngày.\n- Lớp mới mở đầu mỗi tháng; bé có thể vào lớp đang học nếu hợp trình độ.\n- Bé 6 tuổi hoặc 11 tuổi: kiểm tra trình độ rồi mới xếp lớp.\n## Quy định và giới hạn\n- Ba mẹ đón trẻ trễ tối đa 30 phút, có người trông.\n## Giáo viên\n- Giáo viên Việt Nam dạy chính, giáo viên nước ngoài 1 buổi mỗi tuần.\n## Thanh toán, đặt cọc\n- Đóng một lần đầu khóa, hoặc chia 2 đợt. Đăng ký 2 bé giảm 10% cho bé thứ hai.\n## Nghỉ học, bảo lưu\n- Nghỉ có báo trước thì học bù. Bảo lưu tối đa 3 tháng."
  },
  {
@@ -136,11 +147,12 @@
   "name": "Bất động sản, cho thuê nhà",
   "chip": "Nhà đất, cho thuê",
   "shop": "Nhà cho thuê Ngói Đỏ",
-  "questions": [
+  "asks": [
    "Còn phòng dưới 4 triệu không em?",
-   "Điện nước tính sao?",
-   "Chiều nay qua xem phòng được không?"
+   "Điện nước tính sao?"
   ],
+  "book": "5 giờ chiều mai anh qua xem phòng nha",
+  "me": "Anh tên Minh, thuê ở Bình Thạnh, khoảng 4 triệu",
   "info": "## Giới thiệu\n- Nhà cho thuê Ngói Đỏ cho thuê phòng trọ và căn hộ mini theo tháng, có 2 tòa nhà.\n## Phòng, nhà đất và giá\n- Phòng 18 m², không bếp, vệ sinh riêng: 3.200.000 đồng một tháng.\n- Phòng 25 m² có gác và bếp: 4.300.000 đồng một tháng.\n- Căn hộ mini 35 m², 1 phòng ngủ, đủ nội thất: 6.800.000 đồng một tháng.\n- Còn phòng nào thì người phụ trách kiểm tra rồi báo lại.\n## Hẹn xem nhà\n- Xem phòng 9:00 đến 19:00 cả tuần, hẹn trước 1 tiếng.\n## Tiền cọc và các khoản phí\n- Cọc 1 tháng, trả tiền nhà đầu tháng.\n- Điện 3.800 đồng một số. Mỗi tháng: nước 100.000 đồng một người, dịch vụ và Internet 150.000 đồng một phòng.\n- Xe máy miễn phí một chiếc, chiếc thứ hai 100.000 đồng một tháng.\n## Quy định và giới hạn\n- Giờ giấc tự do, có khóa vân tay. Tối đa 3 người một phòng. Được nuôi mèo, không nuôi chó.\n## Địa chỉ và gửi xe\n- Tòa 1: 24 Đường Hoa Lan, quận Bình Thạnh. Tòa 2: 8 Đường Hoa Đào, quận Gò Vấp.\n## Hợp đồng, giấy tờ nhà\n- Hợp đồng tối thiểu 6 tháng, cần căn cước. Bên em đăng ký tạm trú giúp khách.\n## Trả nhà và hoàn cọc\n- Hết hợp đồng, báo trước 30 ngày: hoàn cọc trong 3 ngày sau khi trả phòng. Trả phòng trước hạn hợp đồng thì không hoàn cọc.\n## Khách đang thuê\n- Hư điện, nước, khóa: ghi số phòng và tình trạng để thợ qua trong ngày."
  },
  {
@@ -148,11 +160,12 @@
   "name": "Ngành khác",
   "chip": "Ngành khác",
   "shop": "Studio ảnh Lá Me",
-  "questions": [
+  "asks": [
    "Chụp ảnh gia đình 5 người bao nhiêu em?",
-   "Bao lâu có ảnh?",
-   "Chủ nhật này còn lịch không?"
+   "Bao lâu có ảnh?"
   ],
+  "book": "Đặt lịch chụp ảnh gia đình 5 người, 9 giờ sáng chủ nhật",
+  "me": "Chị tên Lan",
   "info": "## Giới thiệu\n- Studio ảnh Lá Me chụp ảnh gia đình, ảnh cưới, ảnh thẻ và ảnh sản phẩm.\n## Dịch vụ và giá\n- Ảnh thẻ, hồ sơ: 80.000 đồng, lấy sau 15 phút.\n- Ảnh gia đình đến 6 người: 1.500.000 đồng, gồm 10 ảnh chỉnh sửa và 1 ảnh đóng khung 30 x 45 cm.\n- Ảnh cưới tại studio: từ 5.500.000 đồng. Ảnh cưới ngoại cảnh: từ 8.500.000 đồng.\n- Ảnh sản phẩm: 60.000 đồng một ảnh, tối thiểu 10 ảnh.\n## Giờ mở cửa\n- 9:00 đến 19:00, nghỉ thứ hai.\n## Địa chỉ và gửi xe\n- 63 Đường Hoa Me, quận Hoàn Kiếm, Hà Nội. Xe máy để trước cửa.\n## Cách đặt lịch, đặt hàng\n- Ảnh thẻ không cần hẹn. Ảnh gia đình hẹn trước 2 ngày, ảnh cưới trước 2 tuần.\n## Thanh toán, đặt cọc\n- Cọc 30% khi đặt lịch, còn lại trả khi nhận ảnh.\n## Đổi và hủy\n- Đổi ngày một lần không mất phí nếu báo trước 2 ngày. Hủy thì không hoàn cọc.\n## Bảo hành, sửa lại\n- Ảnh chỉnh sửa có sau 7 ngày. Được yêu cầu sửa lại 1 lần miễn phí.\n## Quy định và giới hạn\n- Có phòng thay đồ và thuê váy từ 300.000 đồng một bộ. Trang điểm thêm 400.000 đồng một người."
  }
 ]

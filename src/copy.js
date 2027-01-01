@@ -445,8 +445,8 @@ export const HUONGDAN_VI = {
   },
   header: {
     tag: "Hướng dẫn cài đặt",
-    title: "Cài một lần, yên tâm trọn đời.",
-    sub: "Không cần rành công nghệ. Hãy liên hệ hotline để chúng tôi hỗ trợ nếu bạn gặp vấn đề trong lúc cài đặt.",
+    title: "Cài Bonia trong 5–10 phút.",
+    sub: "Không cần rành công nghệ. Cần hỗ trợ trong lúc cài đặt, bạn nhắn Zalo hoặc gọi 0909 291 268.",
   },
   troubleshooting: {
     tag: "Xử lý sự cố",

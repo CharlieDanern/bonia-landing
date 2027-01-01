@@ -37,7 +37,7 @@ export const FEATURES = [
 export const STEPS = [
   {
     title: "Chuyển hướng cuộc gọi nhỡ",
-    body: "Bật chuyển hướng cuộc gọi sang số Bonia khi bạn không bắt máy hoặc cuộc gọi nhỡ. Mất khoảng 30 giây.",
+    body: "Bật chuyển hướng cuộc gọi sang số Bonia khi bạn không bắt máy hoặc từ chối cuộc gọi.",
   },
   {
     title: "Bonia trả lời thay bạn",
@@ -51,7 +51,7 @@ export const STEPS = [
 
 export const FREE_POINTS = [
   "Gói Miễn phí có 20 phút nghe máy mỗi tháng, đủ để bạn thử Bonia với những cuộc gọi thật.",
-  "Không quảng cáo trong app.\nKhông kinh doanh, không chia sẻ dữ liệu của bạn với bất kỳ bên nào.",
+  "Không quảng cáo trong app.\nKhông bán dữ liệu của bạn cho bất kỳ bên nào.",
   "Cần nhiều hơn? Bonia Pro 99.000đ/tháng có 60 phút nghe máy, 12 giọng nói tự nhiên và cách trả lời theo ý bạn. Dùng thử 7 ngày miễn phí.",
 ];
 
@@ -72,8 +72,8 @@ export const CONCERNS = [
 
 export const PRIVACY = [
   {
-    title: "Dữ liệu tự động xoá sau 30 ngày",
-    body: "Sau 30 ngày, dữ liệu tự động xoá khỏi máy chủ. Bạn cũng có thể xoá bất kỳ lúc nào.",
+    title: "Cuộc gọi tự động xoá sau 30 ngày",
+    body: "Sau 30 ngày, bản ghi âm và nội dung cuộc gọi tự động xoá khỏi máy chủ. Bạn cũng có thể xoá bất kỳ lúc nào.",
   },
   {
     title: "Không bán dữ liệu, không quảng cáo",
@@ -92,7 +92,7 @@ export const FAQ = [
   },
   {
     q: "Bonia hoạt động trên điện thoại nào?",
-    a: "Mọi điện thoại iPhone và Android dùng SIM Việt Nam đều dùng được.",
+    a: "iPhone và Android dùng SIM Việt Nam có dịch vụ chuyển hướng cuộc gọi: Viettel, MobiFone, VinaPhone, Vietnamobile.",
   },
   {
     q: "Có mất phí cuộc gọi không?",
@@ -104,7 +104,7 @@ export const FAQ = [
   },
   {
     q: "Tôi có thể nghe lại nguyên văn cuộc gọi không?",
-    a: "Bạn có thể xem lại bản chuyển ngữ của cuộc gọi.",
+    a: "Bạn có thể xem lại nội dung cuộc gọi dạng chữ.",
   },
   {
     q: "Bonia có chặn được lừa đảo giả danh không?",
@@ -116,16 +116,16 @@ export const FAQ = [
   },
   {
     q: "Có hỗ trợ tiếng Anh không?",
-    a: "Trong giai đoạn này, Bonia chỉ hỗ trợ tiếng Việt. Tiếng Anh sẽ được thêm vào trong tương lai.",
+    a: "Có. Khi người gọi nói tiếng Anh, Bonia trả lời bằng tiếng Anh.",
   },
   {
     q: "Làm sao bắt đầu sử dụng?",
-    a: "Bạn tải Bonia trên App Store hoặc Google Play, mở app và làm theo hướng dẫn. Việc bật chuyển hướng cuộc gọi mất khoảng 2 phút.",
+    a: "Bạn tải Bonia trên App Store hoặc Google Play, mở app và làm theo hướng dẫn. Cài đặt mất khoảng 5–10 phút.",
   },
 ];
 
 export const STATS = [
-  { v: "2 phút", l: "Thời gian cài" },
+  { v: "5–10 phút", l: "Thời gian cài" },
   { v: "0đ", l: "Gói Miễn phí, 20 phút mỗi tháng" },
-  { v: "SIM Việt Nam", l: "Mọi nhà mạng" },
+  { v: "4 nhà mạng", l: "Viettel, MobiFone, VinaPhone, Vietnamobile" },
 ];

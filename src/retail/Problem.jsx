@@ -71,7 +71,7 @@ export default function Problem() {
       />
       <div style={grid}>
         <div style={{ ...card, background: C.card }}>
-          <CardHead title="Cuộc gọi không mong muốn" tag="Bonia chặn" tagColor={C.label} />
+          <CardHead title="Cuộc gọi không mong muốn" tag="Bonia nghe thay" tagColor={C.label} />
           <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", borderTop: `1px solid ${C.line2}` }}>
             {SPAM.map((t) => (
               <li

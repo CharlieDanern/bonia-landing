@@ -2,7 +2,7 @@ import { C, F, contentMax } from "./tokens.js";
 
 /* Footer: the company block (logo, Duy Nhiên Investment, address, MST) and
  * the links: the consumer legal/support pages in public/, and cross-links to
- * the bonia.vn/ chooser and the other two products. */
+ * the home page, which speaks to businesses. */
 
 const POLICY = [
   ["Chính sách bảo mật", "/privacy.html"],
@@ -10,9 +10,7 @@ const POLICY = [
   ["Hỗ trợ", "/support.html"],
 ];
 const PRODUCTS = [
-  ["Tất cả sản phẩm Bonia", "/"],
-  ["Lễ tân doanh nghiệp", "/reception"],
-  ["Bonia Ưu đãi", "/business"],
+  ["Bonia cho cơ sở kinh doanh", "/"],
 ];
 
 const col = { display: "flex", flexDirection: "column" };
@@ -77,7 +75,7 @@ export default function Footer() {
           </nav>
         </div>
         <div style={{ paddingTop: 18, borderTop: `1px solid ${C.line2}`, fontSize: 12, color: C.label }}>
-          © 2026 Bonia. Mọi quyền được bảo lưu.
+          © 2027 Bonia. Mọi quyền được bảo lưu.
         </div>
       </div>
     </footer>

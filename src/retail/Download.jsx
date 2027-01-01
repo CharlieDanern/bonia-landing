@@ -57,7 +57,7 @@ export default function Download() {
           </span>
         </h2>
         <p style={{ margin: 0, maxWidth: "34em", fontSize: "clamp(15px,1.4vw,17px)", lineHeight: 1.55, color: C.muted, textWrap: "pretty" }}>
-          Tải Bonia, cài đặt trong hai phút, và không bao giờ phải nghe spam nữa.
+          Tải Bonia, cài đặt trong 5–10 phút, rồi để Bonia nghe số lạ thay bạn.
         </p>
         <StoreBadges />
         <dl

@@ -15,22 +15,28 @@ export const T = {
   // "Thử Bonia": what main.js says in it is here too (tryout.js)
   trial: {
     kicker: 'Thử ngay',
-    h2: 'Nhắn tin hoặc gọi\u00a0thử\u00a0cho\u00a0Bonia.',
-    lead: 'Chọn ngành của bạn rồi hỏi giá, hỏi giờ, đặt lịch như một người khách. Các cơ sở ở đây đều là cơ sở mẫu.',
-    sectors: 'Chọn ngành',
-    state: 'Lễ tân AI',
-    hello: 'Dạ, em là Bonia. Mình muốn thử em làm lễ tân cho ngành nào ạ?',
-    opening: (shop) => `Dạ, giờ em là lễ tân của ${shop}. Mình cứ hỏi giá, hỏi giờ hoặc thử đặt lịch nha.`,
+    h2: ['Bạn làm khách hàng,', 'Bonia làm lễ tân.'],
+    lead: 'Hỏi giá, hỏi giờ hay đặt lịch như khách hàng của bạn.',
+    orCall: 'Muốn nghe giọng Bonia, bạn gọi',
+    steps: ['Chọn ngành của bạn', 'Hỏi như khách hàng', 'Xem chủ cơ sở nhận được gì'],
+    first: 'beauty', // who she is before anybody has picked: the spa of the rest of the page
+    more: 'Xem đủ 13 ngành',
+    state: 'Cơ sở mẫu · Bonia làm lễ tân',
+    you: (shop) => `Bạn là khách hàng đang nhắn cho ${shop}`,
+    hello: (shop) => `Dạ, ${shop} xin chào. Em giúp gì cho mình ạ?`,
+    press: 'Bấm một câu để hỏi, hoặc tự nhắn',
+    answer: 'Bấm để trả lời, hoặc tự nhắn',
+    yes: 'Đúng rồi em',
     input: 'Nhắn cho Bonia',
-    example: 'Ví dụ: tiệm mình làm nail',
     send: 'Gửi',
-    again: 'Làm lại',
-    told: 'Bonia báo cho chủ cơ sở',
-    call: { title: 'Gọi thử', text: 'Bonia hỏi bạn muốn thử ngành nào, rồi làm lễ tân cho một cơ sở mẫu của ngành đó.', note: 'Tối đa 2 phút mỗi cuộc. Cước gọi theo nhà mạng.' },
-    info: { title: 'Bonia đang biết gì', empty: 'Chọn một ngành để xem thông tin của cơ sở mẫu. Bonia chỉ trả lời theo những thông tin này, như cách bạn dặn Bonia trong Kho kiến thức.' },
+    again: 'Bắt đầu lại',
+    seen: 'Chủ cơ sở vừa nhận thông báo. Xem ↓',
+    owner: { who: 'Điện thoại của chủ cơ sở', idle: 'Khi khách hàng đặt lịch hoặc cần gọi lại, Bonia báo ngay cho chủ cơ sở.', cta: 'Nhắn đặt lịch thử', time: 'vừa xong' },
+    info: 'Xem bảng giá và thông tin Bonia dùng để trả lời cho',
+    call: { title: 'Nghe thử giọng Bonia', text: 'Gọi số này, nói tên ngành rồi hỏi như khách hàng.', note: 'Tối đa 2 phút mỗi cuộc gọi. Cước gọi theo nhà mạng.' },
     failed: 'Bonia chưa trả lời được. Bạn gửi lại giúp nhé.',
     tooMany: 'Bạn đã nhắn thử khá nhiều rồi. Mời bạn gọi thử 024 6688 8448, hoặc tải ứng dụng Bonia để dùng thử miễn phí 7 ngày.',
-    privacy: 'Nội dung thử được lưu 7 ngày để cải thiện Bonia, không kèm số điện thoại. Vui lòng không gửi thông tin riêng tư.',
+    privacy: 'Nội dung nhắn và gọi thử được lưu 7 ngày để cải thiện Bonia, không kèm số điện thoại. Vui lòng không gửi thông tin riêng tư.',
   },
   feat: {
     kicker: 'Điện thoại',
@@ -184,35 +190,46 @@ const hero = `
   <aside class="hero__aside" id="hero-aside" aria-hidden="true">${callCard}</aside>
 </section>`
 
-// ---- "Thử Bonia": a chat box and a phone number; tryout.js runs it -------------------------------------------------
+// ---- "Thử Bonia": the visitor plays the customer, Bonia the receptionist, and the owner's phone shows what the owner gets ----------
+// tryout.js runs it. It opens as the spa's, with lines to press: nothing is empty, and one press gets an answer.
 const Y = T.trial
+const first = SECTORS.find((s) => s.id === Y.first)
+const step = (n) => `<p class="try__step" data-n="${n}"><b>${n}</b>${Y.steps[n - 1]}</p>`
+export const factsOf = (s) => s.info.split('\n## ').map((part) => { const [h, ...rows] = part.replace(/^## /, '').split('\n'); return `<div><h3>${h}</h3>${rows.map((r) => `<p>${r.replace(/^- /, '')}</p>`).join('')}</div>` }).join('')
 const trial = `
 <section class="sec" id="thu">
   <div class="glow glow--c"></div><div class="grain grain--b"></div>
-  <header class="sec__head"><span class="kicker">${Y.kicker}</span><h2>${Y.h2}</h2><p class="lead lead--wide">${Y.lead}</p></header>
+  <header class="sec__head"><span class="kicker">${Y.kicker}</span><h2>${Y.h2.join('<br>')}</h2><p class="lead">${Y.lead}<span class="try__orcall"> ${Y.orCall} <a href="${TRY.phone.href}">${TRY.phone.text}</a>.</span></p></header>
   <div class="try" id="try">
-    <div class="try__sectors" role="group" aria-label="${Y.sectors}">${SECTORS.map((s) => `<button type="button" class="try__chip" data-id="${s.id}" aria-pressed="false">${s.chip}</button>`).join('')}</div>
+    ${step(1)}
+    <div class="try__sectors" id="try-sectors" role="group" aria-label="${Y.steps[0]}">${SECTORS.map((s) => `<button type="button" class="try__chip" data-id="${s.id}" aria-pressed="${s === first}">${s.chip}</button>`).join('')}<button type="button" class="try__more" id="try-more">${Y.more}</button></div>
     <div class="try__grid">
-      <div class="g-card try__chat">
-        <div class="try__head">${mark(30)}<p><b id="try-shop">Bonia</b><span>${Y.state}</span></p><button type="button" class="try__again" id="try-again" hidden>${Y.again}</button></div>
-        <ul class="try__log" id="try-log" aria-live="polite"><li class="try__her">${Y.hello}</li></ul>
-        <p class="try__told" id="try-told" hidden><b>${Y.told}</b><span></span></p>
-        <div class="try__asks" id="try-asks"></div>
-        <form class="try__form" id="try-form" onsubmit="return false"><input id="try-input" type="text" maxlength="600" autocomplete="off" enterkeyhint="send" aria-label="${Y.input}" placeholder="${Y.example}"><button type="submit">${Y.send}</button></form>
+      <div class="try__col" id="try-talk">
+        ${step(2)}
+        <div class="g-card try__chat">
+          <div class="try__head">${mark(30)}<p><b id="try-shop">${first.shop}</b><span>${Y.state}</span></p><button type="button" class="try__again" id="try-again" hidden>${Y.again}</button></div>
+          <ul class="try__log" id="try-log" aria-live="polite"><li class="try__you">${Y.you(first.shop)}</li><li class="try__her">${Y.hello(first.shop)}</li></ul>
+          <div class="try__asks"><p id="try-press">${Y.press}</p><div id="try-asks">${[...first.asks, first.book].map((q) => `<button type="button">${q}</button>`).join('')}</div></div>
+          <form class="try__form" id="try-form" onsubmit="return false"><input id="try-input" type="text" maxlength="600" autocomplete="off" enterkeyhint="send" aria-label="${Y.input}" placeholder="${Y.input}"><button type="submit">${Y.send}</button></form>
+        </div>
       </div>
-      <div class="try__side">
+      <div class="try__col">
+        ${step(3)}
+        <div class="try__owner" id="try-owner">
+          <p class="try__who">${Y.owner.who}</p>
+          <p class="try__clock" id="try-clock" aria-hidden="true">9:41</p>
+          <div class="try__idle"><p>${Y.owner.idle}</p><button type="button" id="try-book">${Y.owner.cta}</button></div>
+          <div class="try__note" id="try-told" aria-live="polite" hidden><div class="n-top">${mark(22)}<span class="n-app">Bonia</span><span class="n-biz" id="try-told-shop">${first.shop}</span><span class="n-time">${Y.owner.time}</span></div><p class="n-body"></p></div>
+        </div>
         <div class="g-card try__call">
           <p class="try__title">${I(ICONS.handset)}${Y.call.title}</p>
           <a class="try__number" id="try-number" href="${TRY.phone.href}">${TRY.phone.text}</a>
           <p>${Y.call.text}</p>
           <p class="try__small">${Y.call.note}</p>
         </div>
-        <div class="g-card try__info">
-          <p class="try__title">${Y.info.title}</p>
-          <div class="try__facts" id="try-facts" tabindex="0"><p>${Y.info.empty}</p></div>
-        </div>
       </div>
     </div>
+    <details class="g-card try__info"><summary>${Y.info} <b id="try-info-shop">${first.shop}</b></summary><div class="try__facts" id="try-facts">${factsOf(first)}</div></details>
     <p class="fine try__privacy">${Y.privacy}</p>
   </div>
 </section>`

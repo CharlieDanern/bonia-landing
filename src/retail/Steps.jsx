@@ -8,7 +8,7 @@ import { STEPS } from "./data.js";
 export default function Steps() {
   return (
     <Section id="cachdung" label="04 Cách dùng">
-      <SectionHead kicker="§ 03 · Cách dùng" title="Cài đặt một lần," em="yên tâm trọn đời." />
+      <SectionHead kicker="§ 03 · Cách dùng" title="Cài đặt một lần," em="trong 5–10 phút." />
       <ol
         style={{
           listStyle: "none",
