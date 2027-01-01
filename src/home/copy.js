@@ -44,8 +44,8 @@ export const HERO = {
     allDay: ['Có người nghe máy,', '24 giờ mỗi ngày.'],
     assistant: ['Trợ lý AI nghe điện thoại', 'cho công việc của bạn.'], // the founder's own ad headline
   },
-  sub: 'Trợ lý AI nghe điện thoại cho công việc của bạn. Khi bạn bận hoặc nhỡ máy, Bonia nghe thay, hỏi khách cần gì và báo lại cho bạn ngay sau cuộc gọi.',
-  subShort: 'Khi bạn bận hoặc nhỡ máy, Bonia nghe thay, hỏi khách cần gì và báo lại cho bạn.',
+  sub: 'Trợ lý AI nghe điện thoại cho công việc của bạn. Khi bạn bận hoặc không kịp nghe máy, Bonia nghe thay, hỏi khách cần gì và báo lại cho bạn ngay sau cuộc gọi.',
+  subShort: 'Khi bạn bận hoặc không kịp nghe máy, Bonia nghe thay, hỏi khách cần gì và báo lại cho bạn.',
   points: ['Giữ nguyên số điện thoại đang dùng', 'Dùng thử 7 ngày miễn phí', 'iPhone và Android'],
   cta: 'Dùng thử 7 ngày miễn phí',
   ctaNote: 'Sau đó từ 99.000đ/tháng',
@@ -119,7 +119,7 @@ export const PRICING = {
   plans: [
     {
       id: 'free', name: 'Miễn phí', price: '0đ', per: '', minutes: '20 phút mỗi tháng',
-      points: ['Bonia nghe máy khi bạn bận hoặc nhỡ máy', 'Tóm tắt và nội dung cuộc gọi', 'Giọng nói cơ bản'],
+      points: ['Bonia nghe thay khi bạn bận hoặc không kịp nghe máy', 'Tóm tắt và nội dung cuộc gọi', 'Giọng nói cơ bản'],
       cta: 'Tải Bonia',
     },
     // Two plans for two kinds of owners (founder 2026-12-30); the words are the app's (Gói Bonia). This page speaks to shops: Pro+ stands out.

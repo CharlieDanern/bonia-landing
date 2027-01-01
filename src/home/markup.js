@@ -71,7 +71,7 @@ export const T = {
     nodes: [
       { t: 'Khách gọi', s: 'vào số của bạn' },
       { t: 'Số hotline của bạn', s: 'Giữ nguyên số đang dùng' },
-      { t: 'Bonia bắt máy', s: 'khi bạn bận hoặc nhỡ máy' },
+      { t: 'Bonia bắt máy', s: 'khi bạn bận hoặc không kịp nghe máy' },
       { t: 'Bạn nhận tóm tắt', s: 'ngay sau cuộc gọi' },
     ],
     switchLabel: 'Chuyển hướng cuộc gọi',
@@ -82,7 +82,7 @@ export const T = {
   help: { text: 'Cần hướng dẫn cài đặt hoặc hỗ trợ?', cta: 'Nhắn Zalo', number: '0909 291 268', href: 'https://zalo.me/0909291268' },
   // the status card in the hero: what the owner sees while the dots play the call
   card: {
-    idle: { status: 'Đang trực', title: 'Bonia đang trực', text: 'Sẵn sàng bắt máy khi bạn bận hoặc nhỡ máy.' },
+    idle: { status: 'Đang trực', title: 'Bonia đang trực', text: 'Nghe thay khi bạn bận hoặc không kịp nghe máy.' },
     ring: { status: 'Cuộc gọi đến', title: `${CALL.caller.name} đang gọi`, text: `${CALL.caller.number} · Bạn chưa bắt máy`, next: 'Bonia bắt máy thay bạn' },
     live: { title: 'Bonia đang nghe máy' },
     note: { status: 'Đang tổng hợp', statusDone: 'Đã tổng hợp', title: 'Bonia tổng hợp cuộc gọi', rows: [['Ai gọi', CALL.caller.name], ['Cần gì', 'Đặt lịch gội đầu, 15:00 ngày mai'], ['Gọi lại', 'Cần xác nhận']] },
