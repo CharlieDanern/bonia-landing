@@ -50,9 +50,9 @@ export const STEPS = [
 ];
 
 export const FREE_POINTS = [
-  "Bonia luôn miễn phí, giúp bạn và người thân phòng tránh cuộc gọi lừa đảo và làm phiền.",
+  "Gói Miễn phí có 20 phút nghe máy mỗi tháng, đủ để bạn thử Bonia với những cuộc gọi thật.",
   "Không quảng cáo trong app.\nKhông kinh doanh, không chia sẻ dữ liệu của bạn với bất kỳ bên nào.",
-  "Nhà mạng có thể tính phí chuyển hướng cuộc gọi theo gói cước của bạn. Bonia không thu phí cuộc gọi.",
+  "Cần nhiều hơn? Bonia Pro 99.000đ/tháng có 60 phút nghe máy, 12 giọng nói tự nhiên và cách trả lời theo ý bạn. Dùng thử 7 ngày miễn phí.",
 ];
 
 export const CONCERNS = [
@@ -96,7 +96,7 @@ export const FAQ = [
   },
   {
     q: "Có mất phí cuộc gọi không?",
-    a: "Người gọi không mất thêm phí. Bạn chỉ trả phí chuyển hướng theo gói cước thông thường. Đây là phí do nhà mạng thu, Bonia không thu bất kỳ phí nào.",
+    a: "Người gọi không mất thêm phí. Bạn chỉ trả phí chuyển hướng theo gói cước thông thường. Đây là phí do nhà mạng thu. Bonia có gói Miễn phí; gói trả phí là tùy chọn.",
   },
   {
     q: "Bonia có nghe lén tôi không?",
@@ -126,6 +126,6 @@ export const FAQ = [
 
 export const STATS = [
   { v: "2 phút", l: "Thời gian cài" },
-  { v: "0đ", l: "Miễn phí trọn đời" },
+  { v: "0đ", l: "Gói Miễn phí, 20 phút mỗi tháng" },
   { v: "SIM Việt Nam", l: "Mọi nhà mạng" },
 ];

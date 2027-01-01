@@ -28,6 +28,12 @@
     { "source": "/reception/", "destination": "/reception", "permanent": true },
     { "source": "/retail/", "destination": "/retail", "permanent": true },
     { "source": "/huong-dan/", "destination": "/huong-dan", "permanent": true },
+    { "source": "/", "has": [{ "type": "host", "value": "bonia.net" }], "destination": "https://bonia.vn/", "permanent": true },
+    { "source": "/about", "has": [{ "type": "host", "value": "bonia.net" }], "destination": "https://bonia.vn/about", "permanent": true },
+    { "source": "/retail", "has": [{ "type": "host", "value": "bonia.net" }], "destination": "https://bonia.vn/retail", "permanent": true },
+    { "source": "/huong-dan", "has": [{ "type": "host", "value": "bonia.net" }], "destination": "https://bonia.vn/huong-dan", "permanent": true },
+    { "source": "/reception", "has": [{ "type": "host", "value": "bonia.net" }], "destination": "https://bonia.vn/reception", "permanent": true },
+    { "source": "/business", "has": [{ "type": "host", "value": "bonia.net" }], "destination": "https://bonia.vn/business", "permanent": true },
     { "source": "/app/:path(.*)?", "has": [{ "type": "host", "value": "bonia.net" }], "destination": "https://bonia.vn/app/:path", "permanent": true },
     { "source": "/admin/:path(.*)?", "has": [{ "type": "host", "value": "bonia.net" }], "destination": "https://bonia.vn/admin/:path", "permanent": true }
   ],

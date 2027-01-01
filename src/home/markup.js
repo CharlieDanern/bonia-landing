@@ -1,6 +1,6 @@
 // The homepage's HTML as one string. Pure (no DOM, no window): vite.config.js runs it at build time to write the
 // page into index.html, and main.js uses it only if that did not happen.
-import { NAV, HERO, BRAND, LINKS, CALL, DAY_LOG, FEATURES, VOICES, PRICING, FAQ, FINAL } from './copy.js'
+import { NAV, HERO, BRAND, LINKS, CALL, CHAT, DAY_LOG, FEATURES, VOICES, PRICING, FAQ, FINAL } from './copy.js'
 import { storeBadges } from './ui.js'
 import { PROGRAM } from './program.js'
 
@@ -9,7 +9,7 @@ import { PROGRAM } from './program.js'
 // final heading. The rest is built from facts in copy.js; the founder edits copy himself.
 export const T = {
   title: ['Lễ tân AI', 'Nghe điện thoại 24/7'],
-  sub: 'Bonia trả lời điện thoại khách hàng ngay trên chính số Hotline của bạn.',
+  sub: 'Bonia trả lời điện thoại khách hàng ngay trên chính số Hotline của bạn, và cả tin nhắn Zalo OA, WhatsApp.',
   feat: {
     kicker: 'Tính năng',
     beats: ['Bắt máy', 'Trò chuyện', 'Báo cáo'],
@@ -20,6 +20,17 @@ export const T = {
     prices: 'Khách hỏi giá, Bonia trả lời theo đúng bảng giá của bạn.',
     today: 'Ghi một dòng, Bonia nói với khách ngay trong ngày.',
     summary: 'Ai gọi, cần gì, có cần gọi lại không.',
+  },
+  msg: {
+    kicker: 'Tin nhắn',
+    h2: 'Trả lời tin nhắn Zalo\u00a0OA\u00a0và\u00a0WhatsApp.',
+    lead: 'Bonia tự động trả lời tin nhắn của khách hàng 24/7 theo bảng giá và thông tin của cơ sở, giống như khi nghe điện thoại. Có trong gói Bonia Pro+.',
+    inbox: 'Tin nhắn',
+    points: [
+      ['Tin nhắn về một nơi', 'Zalo OA và WhatsApp nằm chung trong ứng dụng Bonia.'],
+      ['Bạn nhắn tiếp bất cứ lúc nào', 'Khi bạn tự trả lời, Bonia tạm ngừng nhắn với khách hàng đó.'],
+      ['Trả lời bằng ngôn ngữ của khách hàng', 'Tiếng Việt, tiếng Anh, tiếng Trung và nhiều ngôn ngữ khác.'],
+    ],
   },
   line: {
     kicker: 'Cách hoạt động',
@@ -58,6 +69,7 @@ export const T = {
     cols: [
       { label: 'Bonia', links: [...NAV, { label: 'Về chúng tôi', href: '/about' }] },
       { label: 'Hỗ trợ', links: [
+        { label: 'Bonia cho cá nhân', href: '/retail' },
         { label: 'Hỗ trợ', href: LINKS.support },
         { label: 'Số chính thức', href: '/so-chinh-thuc.html' },
         { label: 'Chính sách bảo mật', href: LINKS.privacy },
@@ -68,7 +80,7 @@ export const T = {
         { label: 'Google Play', href: LINKS.playStore, ext: true },
       ] },
     ],
-    copyright: '© 2025–2026 Bonia. Mọi quyền được bảo lưu.',
+    copyright: '© 2025–2027 Bonia. Mọi quyền được bảo lưu.',
     founders: 'Nguyễn Duy & Bùi Hoàng Ngọc Dũng',
   },
 }
@@ -221,6 +233,29 @@ const features = `
   </div>
 </section>`
 
+// ---- messages: one conversation and the list it stands in, as the app shows them -------------------------------
+const M = T.msg
+const via = (v) => `<em class="via via--${v === 'WhatsApp' ? 'wa' : 'zalo'}">${v}</em>`
+const messages = `
+<section class="sec" id="tin-nhan">
+  <div class="glow glow--c"></div><div class="grain grain--b"></div>
+  <header class="sec__head"><span class="kicker">${M.kicker}</span><h2>${M.h2}</h2><p class="lead lead--wide">${M.lead}</p></header>
+  <div class="msg">
+    <div class="g-card msg__talk">
+      <div class="msg__head"><b>${CHAT.who}</b>${via(CHAT.via)}<span class="msg__state"><span class="dot"></span>${CHAT.state}</span></div>
+      <p class="msg__day">${CHAT.day}</p>
+      <ul class="talk">${CHAT.turns.map((t) => `<li class="talk__${t.who}"><span class="sr-only">${t.who === 'bonia' ? 'Bonia' : CHAT.who}: </span>${t.text}</li>`).join('')}</ul>
+    </div>
+    <div class="msg__side">
+      <div class="g-card msg__list">
+        <p class="msg__title">${M.inbox}</p>
+        <ul>${CHAT.list.map((c) => `<li><p><b>${c.who}</b>${via(c.via)}<time>${c.time}</time></p><span>${c.tag ? `<em class="tag">${c.tag}</em>` : ''}${c.text}</span></li>`).join('')}</ul>
+      </div>
+      <ul class="msg__points">${M.points.map(([a, b]) => `<li>${I('<path d="M5 12.5l4.2 4L19 7"/>')}<p><b>${a}</b><span>${b}</span></p></li>`).join('')}</ul>
+    </div>
+  </div>
+</section>`
+
 // ---- the existing hotline: one switch, nothing else to buy ---------------------------------------------------
 const L = T.line
 const noneIcons = ['sim', 'pbx', 'device', 'person']
@@ -314,4 +349,4 @@ const end = `
   </footer>
 </div>`
 
-export const pageHTML = nav + `<main>${hero}${features}${hotline}${pricing}${faq}</main>` + end
+export const pageHTML = nav + `<main>${hero}${features}${messages}${hotline}${pricing}${faq}</main>` + end

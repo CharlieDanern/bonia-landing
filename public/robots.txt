@@ -1,0 +1,7 @@
+# Everything public may be read, by search engines and by AI assistants (OAI-SearchBot, PerplexityBot and others) alike.
+User-agent: *
+Disallow: /admin/
+Disallow: /app/
+Disallow: /reception/app/
+
+Sitemap: https://bonia.vn/sitemap.xml

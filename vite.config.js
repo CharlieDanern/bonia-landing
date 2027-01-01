@@ -1,7 +1,8 @@
-import { defineConfig } from 'vite'
+import { defineConfig, createServer } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
 import { pageHTML } from './src/home/markup.js'
+import { facts } from './src/home/facts.js'
 
 // The homepage (index.html) is plain HTML built by src/home/markup.js. This writes that HTML into the page at
 // build time, so the whole page is there before its script runs: for the first paint on a slow phone, and for
@@ -11,13 +12,35 @@ const prerenderHome = () => ({
   name: 'bonia-prerender-home',
   transformIndexHtml: {
     order: 'post',
-    handler: (html) => (html.includes(HOME_SLOT) ? html.replace(HOME_SLOT, () => pageHTML) : html),
+    handler: (html) => (html.includes(HOME_SLOT)
+      ? html.replace(HOME_SLOT, () => pageHTML).replace('<!--home:facts-->', () => `<script type="application/ld+json">${JSON.stringify(facts).replace(/</g, '\\u003c')}</script>`)
+      : html),
+  },
+})
+
+// /retail (Bonia for private persons) is React: its first picture is written into retail.html too, so that it can be read
+// without JavaScript (many AI crawlers run none). src/retail/main.jsx takes it over in the browser.
+const RETAIL_SLOT = '<!--retail:prerender-->'
+const prerenderRetail = () => ({
+  name: 'bonia-prerender-retail',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: async (html) => {
+      if (!html.includes(RETAIL_SLOT)) return html
+      const vite = await createServer({ configFile: false, plugins: [react()], server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error', optimizeDeps: { disabled: true } })
+      try {
+        const { default: Retail } = await vite.ssrLoadModule('/src/retail/Retail.jsx')
+        const { createElement } = await import('react'), { renderToString } = await import('react-dom/server')
+        return html.replace(RETAIL_SLOT, () => renderToString(createElement(Retail)))
+      } finally { await vite.close() }
+    },
   },
 })
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), prerenderHome()],
+  plugins: [react(), prerenderHome(), prerenderRetail()],
   server: {
     port: 3000,
     open: true

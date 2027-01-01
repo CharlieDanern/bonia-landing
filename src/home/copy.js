@@ -3,8 +3,7 @@
 // testimonials or statistics. It came from the design templates, so it also holds wording the page does not use.
 //
 // Wording rules that come from earlier founder rulings (do not break them):
-//   - No Zalo as a product feature or channel. (The one Zalo mention, the founder's support number in
-//     the page's last section, is his own request of 2026-12-10.)
+//   - Messages: only the channels that are open (Zalo OA and WhatsApp; Messenger and Instagram once Meta has approved them).
 //   - Bonia never confirms a booking or an order and never promises for the owner: it asks, notes and "báo lại".
 //   - No "miễn phí trọn đời", no "cài đặt 1 phút". Setup is the founder's "Cài đặt 5–10 phút" (turning on call forwarding).
 //   - The notification's real actions are "Gọi lại" and "Bỏ qua".
@@ -27,6 +26,7 @@ export const BRAND = {
 
 export const NAV = [
   { label: 'Tính năng', href: '#tinh-nang' },
+  { label: 'Tin nhắn', href: '#tin-nhan' },
   { label: 'Cách hoạt động', href: '#cach-hoat-dong' },
   { label: 'Bảng giá', href: '#bang-gia' },
   { label: 'Câu hỏi', href: '#cau-hoi' },
@@ -138,12 +138,33 @@ export const PRICING = {
   fine: 'Mua trong ứng dụng qua App Store hoặc Google Play. Hủy ít nhất 24 giờ trước khi hết 7 ngày dùng thử để tránh phát sinh phí. Nhà mạng có thể tính phí chuyển hướng cuộc gọi theo gói cước của bạn.',
 }
 
+// The conversations the messages section shows: the same as on the store pictures of app 1.0.8 (Spa Tâm An, made up).
+export const CHAT = {
+  who: 'Lan Nguyễn', via: 'Zalo OA', day: 'Hôm nay, 14:31', state: 'Bonia tự động trả lời',
+  turns: [
+    { who: 'guest', text: 'Massage 90 phút bên mình bao nhiêu vậy em?' },
+    { who: 'bonia', text: 'Dạ, massage body 90 phút là 480.000 ₫ ạ. Chị muốn đặt lịch hôm nào ạ?' },
+    { who: 'guest', text: 'Chiều mai tầm 3 giờ được không em' },
+    { who: 'bonia', text: 'Dạ, em ghi lại 3 giờ chiều mai, massage body 90 phút. Chị cho em xin tên và số điện thoại để nhân viên xác nhận với mình nhé.' },
+  ],
+  list: [
+    { who: 'Lan Nguyễn', via: 'Zalo OA', time: '14:35', text: 'Dạ, em cảm ơn chị Lan. Nhân viên bên em sẽ…' },
+    { who: 'Michael', via: 'WhatsApp', time: '13:52', text: 'Yes, we’re open every day from 9:00 to 21:00…' },
+    { who: 'Ngọc Trâm', via: 'Zalo OA', time: '13:20', text: 'Khách hỏi có xuất hóa đơn công ty không', tag: 'Quan trọng' },
+  ],
+}
+
 export const FAQ = [
+  { q: 'Bonia là gì?', a: 'Bonia là ứng dụng trợ lý AI nghe điện thoại và trả lời tin nhắn khách hàng bằng tiếng Việt, 24/7. Bonia làm việc trên chính số điện thoại, Zalo OA và WhatsApp bạn đang dùng. Ứng dụng có trên iPhone và Android, do Công ty TNHH Duy Nhiên Investment tại TP.HCM phát triển.' },
+  { q: 'Bonia phù hợp với ai?', a: 'Những cơ sở có khách hàng gọi hoặc nhắn tin cả ngày nhưng không phải lúc nào cũng có người trực, như khách sạn, homestay, spa, tiệm tóc, phòng khám, quán ăn, cửa hàng, thợ sửa chữa. Cá nhân có thể dùng Bonia Pro khi không tiện nghe máy hoặc không muốn nghe số lạ.' },
   { q: 'Tôi có phải đổi số điện thoại không?', a: 'Không. Bonia hoạt động qua tính năng chuyển hướng cuộc gọi có sẵn của nhà mạng, bạn giữ nguyên số đang dùng.' },
+  { q: 'Bonia khác tổng đài ảo thế nào?', a: 'Tổng đài ảo chia cuộc gọi cho nhân viên nên vẫn cần người nghe máy. Bonia nghe máy thay bạn, trả lời khách hàng và ghi lại yêu cầu; với Bonia Pro+, Bonia có thể chuyển máy cho nhân viên khi cần. Bạn không phải mua đầu số mới. Tổng đài vẫn phù hợp hơn nếu cơ sở có nhiều nhân viên cùng trực trên nhiều máy lẻ.' },
+  { q: 'Bonia trả lời tin nhắn trên những kênh nào?', a: 'Zalo OA và WhatsApp, trong gói Bonia Pro+, cho tối đa 500 khách mỗi tháng. Bonia trả lời theo thông tin về cơ sở mà bạn đã phê duyệt. Để dùng với Zalo OA, tài khoản OA phải được xác thực và dùng gói Tăng trưởng trở lên. Phí gói OA do Zalo thu.' },
   { q: 'Bonia nghe máy lúc nào?', a: 'Khi bạn không bắt máy hoặc từ chối cuộc gọi. Lúc rảnh, bạn vẫn nghe máy như bình thường.' },
   { q: 'Tôi nên chọn Bonia Pro hay Bonia Pro+?', a: 'Bonia Pro dành cho cá nhân: Bonia nghe máy thay bạn và trả lời theo cách bạn chọn khi shipper, ngân hàng hoặc người chào hàng gọi. Bonia Pro+ dành cho cửa hàng, cơ sở kinh doanh: Bonia trả lời khách hàng theo bảng giá và thông tin của cơ sở, nhận đặt lịch và trả lời tin nhắn.' },
   { q: 'Bonia có tự nhận lịch, chốt đơn thay tôi không?', a: 'Bạn chọn. Thông thường, Bonia ghi lại yêu cầu của khách hàng rồi báo để bạn xác nhận. Với Bonia Pro+, bạn có thể cho phép Bonia xác nhận ngay với khách hàng.' },
-  { q: 'Dùng được trên điện thoại nào?', a: 'iPhone và Android dùng SIM Việt Nam.' },
+  { q: 'Bonia có chặn cuộc gọi từ người lạ không?', a: 'Bonia không chặn cuộc gọi. Khi bạn từ chối hoặc không nghe số lạ, Bonia nghe máy thay bạn, hỏi người gọi cần gì rồi báo lại. Nhờ vậy, bạn không phải nghe telesales mà vẫn biết khi shipper hoặc khách hàng gọi từ số lạ.' },
+  { q: 'Dùng được trên điện thoại và nhà mạng nào?', a: 'iPhone và Android dùng SIM Việt Nam có dịch vụ chuyển hướng cuộc gọi: Viettel, MobiFone, VinaPhone, Vietnamobile.' },
   { q: 'Hết 7 ngày dùng thử thì sao?', a: 'Gói bạn chọn tự gia hạn qua App Store hoặc Google Play: Bonia Pro 99.000đ/tháng, Bonia Pro+ 499.000đ/tháng. Hủy ít nhất 24 giờ trước khi hết dùng thử thì không phát sinh phí, và bạn tiếp tục dùng gói Miễn phí.' },
 ]
 
