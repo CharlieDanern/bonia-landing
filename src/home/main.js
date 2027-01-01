@@ -28,6 +28,12 @@ if (!app.querySelector('#top')) app.innerHTML = pageHTML
   links.addEventListener('pointerleave', hide); links.addEventListener('focusout', hide)
 }
 
+// ---- "Thử Bonia": its script comes when somebody gets near it ------------------------------------------------------
+{
+  const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); import('./tryout.js').catch((e) => console.warn(e)) } }, { rootMargin: '600px' })
+  near.observe($('#thu'))
+}
+
 // ---- the dot field + the status card that follows it ------------------------------------------------------------
 const heroEl = $('.hero'), canvas = $('#wall')
 const capIn = $('.cap__in'), capDots = [...document.querySelectorAll('.cap__dots i')]
@@ -92,7 +98,7 @@ function quietRects() {
   if (visible($('#caption'))) rects.push(rectIn($('#caption'), base, 2, { k: 0.3, f: 30 }))
   if (narrow) return rects
   const near = base.height < 600 ? 0.55 : 1 // a short screen: the dots sit right beside the copy, so the quiet fades sooner
-  for (const s of ['.sub', '.store-badges', '.note']) rects.push(rectIn($('#hero-copy ' + s), base, 14, { f: 84 * near }))
+  for (const s of ['.sub', '.store-badges', '.note', '.hero__try']) rects.push(rectIn($('#hero-copy ' + s), base, 14, { f: 84 * near }))
   rects.push(rectIn($('#hero-copy .chip'), base, 0, { k: 0.35, f: 30 }))
   document.querySelectorAll('.hl__in').forEach((e) => rects.push(rectIn(e, base, 10, { f: 92 * near })))
   if (visible($('#hero-aside'))) rects.push(rectIn($('#hero-aside'), base, 0, { k: 0.3, f: 40 }))

@@ -25,6 +25,7 @@ export const BRAND = {
 }
 
 export const NAV = [
+  { label: 'Thử ngay', href: '#thu' },
   { label: 'Điện thoại', href: '#tinh-nang' },
   { label: 'Tin nhắn', href: '#tin-nhan' },
   { label: 'Cách hoạt động', href: '#cach-hoat-dong' },
@@ -154,9 +155,17 @@ export const CHAT = {
   ],
 }
 
+// "Thử Bonia" (founder 2027-01-01): a visitor writes or calls and Bonia answers as the receptionist of a made-up business of the
+// trade they pick. The shops are in tryout-sectors.json, the same list the server has (bonia-ai src/tryout/sectors.json): change it there.
+export const TRY = {
+  phone: { text: '024 6688 8448', href: 'tel:02466888448' },
+  api: 'https://api.bonia.net/tryout/chat',
+}
+
 export const FAQ = [
   { q: 'Bonia là gì?', a: 'Bonia là ứng dụng trợ lý AI nghe điện thoại và trả lời tin nhắn khách hàng bằng tiếng Việt, 24/7. Bonia làm việc trên chính số điện thoại, Zalo OA và WhatsApp bạn đang dùng. Ứng dụng có trên iPhone và Android, do Công ty TNHH Duy Nhiên Investment tại TP.HCM phát triển.' },
   { q: 'Bonia phù hợp với ai?', a: 'Những cơ sở có khách hàng gọi hoặc nhắn tin cả ngày nhưng không phải lúc nào cũng có người trực, như khách sạn, homestay, spa, tiệm tóc, phòng khám, quán ăn, cửa hàng, thợ sửa chữa. Cá nhân có thể dùng Bonia Pro khi không tiện nghe máy hoặc không muốn nghe số lạ.' },
+  { q: 'Tôi có thể nghe thử Bonia trước khi cài không?', a: 'Có. Bạn gọi 024 6688 8448 và nói ngành muốn thử, Bonia sẽ làm lễ tân cho một cơ sở mẫu của ngành đó. Bạn cũng có thể nhắn tin thử ngay trên trang này. Không cần đăng ký.' },
   { q: 'Tôi có phải đổi số điện thoại không?', a: 'Không. Bonia hoạt động qua tính năng chuyển hướng cuộc gọi có sẵn của nhà mạng, bạn giữ nguyên số đang dùng.' },
   { q: 'Bonia khác tổng đài ảo thế nào?', a: 'Tổng đài ảo chia cuộc gọi cho nhân viên nên vẫn cần người nghe máy. Bonia nghe máy thay bạn, trả lời khách hàng và ghi lại yêu cầu; với Bonia Pro+, Bonia có thể chuyển máy cho nhân viên khi cần. Bạn không phải mua đầu số mới. Tổng đài vẫn phù hợp hơn nếu cơ sở có nhiều nhân viên cùng trực trên nhiều máy lẻ.' },
   { q: 'Bonia trả lời tin nhắn trên những kênh nào?', a: 'Zalo OA và WhatsApp, trong gói Bonia Pro+, cho tối đa 500 khách mỗi tháng. Bonia trả lời theo thông tin về cơ sở mà bạn đã phê duyệt. Để dùng với Zalo OA, tài khoản OA phải được xác thực và dùng gói Tăng trưởng trở lên. Phí gói OA do Zalo thu.' },

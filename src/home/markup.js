@@ -1,6 +1,7 @@
 // The homepage's HTML as one string. Pure (no DOM, no window): vite.config.js runs it at build time to write the
 // page into index.html, and main.js uses it only if that did not happen.
-import { NAV, HERO, BRAND, LINKS, CALL, CHAT, DAY_LOG, FEATURES, VOICES, PRICING, FAQ, FINAL } from './copy.js'
+import { NAV, HERO, BRAND, LINKS, CALL, CHAT, DAY_LOG, FEATURES, VOICES, PRICING, FAQ, FINAL, TRY } from './copy.js'
+import SECTORS from './tryout-sectors.json'
 import { storeBadges } from './ui.js'
 import { PROGRAM } from './program.js'
 
@@ -11,6 +12,26 @@ export const T = {
   chip: 'Lễ tân AI cho điện thoại và tin nhắn',
   title: ['Không trả lời kịp,', 'đừng để mất khách.'],
   sub: 'Khách gọi hay nhắn tin lúc bạn đang bận, Bonia trả lời thay, <br>ngay trên số điện thoại, Zalo OA và WhatsApp bạn đang dùng.',
+  // "Thử Bonia": what main.js says in it is here too (tryout.js)
+  trial: {
+    kicker: 'Thử ngay',
+    h2: 'Nhắn tin hoặc gọi\u00a0thử\u00a0cho\u00a0Bonia.',
+    lead: 'Chọn ngành của bạn rồi hỏi giá, hỏi giờ, đặt lịch như một người khách. Các cơ sở ở đây đều là cơ sở mẫu.',
+    sectors: 'Chọn ngành',
+    state: 'Lễ tân AI',
+    hello: 'Dạ, em là Bonia. Mình muốn thử em làm lễ tân cho ngành nào ạ?',
+    opening: (shop) => `Dạ, giờ em là lễ tân của ${shop}. Mình cứ hỏi giá, hỏi giờ hoặc thử đặt lịch nha.`,
+    input: 'Nhắn cho Bonia',
+    example: 'Ví dụ: tiệm mình làm nail',
+    send: 'Gửi',
+    again: 'Làm lại',
+    told: 'Bonia báo cho chủ cơ sở',
+    call: { title: 'Gọi thử', text: 'Bonia hỏi bạn muốn thử ngành nào, rồi làm lễ tân cho một cơ sở mẫu của ngành đó.', note: 'Tối đa 2 phút mỗi cuộc. Cước gọi theo nhà mạng.' },
+    info: { title: 'Bonia đang biết gì', empty: 'Chọn một ngành để xem thông tin của cơ sở mẫu. Bonia chỉ trả lời theo những thông tin này, như cách bạn dặn Bonia trong Kho kiến thức.' },
+    failed: 'Bonia chưa trả lời được. Bạn gửi lại giúp nhé.',
+    tooMany: 'Bạn đã nhắn thử khá nhiều rồi. Mời bạn gọi thử 024 6688 8448, hoặc tải ứng dụng Bonia để dùng thử miễn phí 7 ngày.',
+    privacy: 'Nội dung thử được lưu 7 ngày để cải thiện Bonia, không kèm số điện thoại. Vui lòng không gửi thông tin riêng tư.',
+  },
   feat: {
     kicker: 'Điện thoại',
     beats: ['Bắt máy', 'Trò chuyện', 'Báo cáo'],
@@ -158,8 +179,42 @@ const hero = `
     <p class="sub">${T.sub}</p>
     ${storeBadges()}
     <p class="note"><span>${HERO.cta}</span><span class="sep">·</span><span>Không phí cài đặt</span></p>
+    <a class="hero__try" href="#thu">Nhắn tin hoặc gọi thử Bonia<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
   <aside class="hero__aside" id="hero-aside" aria-hidden="true">${callCard}</aside>
+</section>`
+
+// ---- "Thử Bonia": a chat box and a phone number; tryout.js runs it -------------------------------------------------
+const Y = T.trial
+const trial = `
+<section class="sec" id="thu">
+  <div class="glow glow--c"></div><div class="grain grain--b"></div>
+  <header class="sec__head"><span class="kicker">${Y.kicker}</span><h2>${Y.h2}</h2><p class="lead lead--wide">${Y.lead}</p></header>
+  <div class="try" id="try">
+    <div class="try__sectors" role="group" aria-label="${Y.sectors}">${SECTORS.map((s) => `<button type="button" class="try__chip" data-id="${s.id}" aria-pressed="false">${s.chip}</button>`).join('')}</div>
+    <div class="try__grid">
+      <div class="g-card try__chat">
+        <div class="try__head">${mark(30)}<p><b id="try-shop">Bonia</b><span>${Y.state}</span></p><button type="button" class="try__again" id="try-again" hidden>${Y.again}</button></div>
+        <ul class="try__log" id="try-log" aria-live="polite"><li class="try__her">${Y.hello}</li></ul>
+        <p class="try__told" id="try-told" hidden><b>${Y.told}</b><span></span></p>
+        <div class="try__asks" id="try-asks"></div>
+        <form class="try__form" id="try-form"><input id="try-input" type="text" maxlength="600" autocomplete="off" enterkeyhint="send" aria-label="${Y.input}" placeholder="${Y.example}"><button type="submit">${Y.send}</button></form>
+      </div>
+      <div class="try__side">
+        <div class="g-card try__call">
+          <p class="try__title">${I(ICONS.handset)}${Y.call.title}</p>
+          <a class="try__number" id="try-number" href="${TRY.phone.href}">${TRY.phone.text}</a>
+          <p>${Y.call.text}</p>
+          <p class="try__small">${Y.call.note}</p>
+        </div>
+        <div class="g-card try__info">
+          <p class="try__title">${Y.info.title}</p>
+          <div class="try__facts" id="try-facts" tabindex="0"><p>${Y.info.empty}</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="fine try__privacy">${Y.privacy}</p>
+  </div>
 </section>`
 
 // ---- features: 05's phone and glass boxes ------------------------------------------------------------------
@@ -358,4 +413,4 @@ const end = `
   </footer>
 </div>`
 
-export const pageHTML = nav + `<main>${hero}${features}${messages}${hotline}${pricing}${faq}</main>` + end
+export const pageHTML = nav + `<main>${hero}${trial}${features}${messages}${hotline}${pricing}${faq}</main>` + end
