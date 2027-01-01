@@ -198,7 +198,7 @@ const trial = `
         <ul class="try__log" id="try-log" aria-live="polite"><li class="try__her">${Y.hello}</li></ul>
         <p class="try__told" id="try-told" hidden><b>${Y.told}</b><span></span></p>
         <div class="try__asks" id="try-asks"></div>
-        <form class="try__form" id="try-form"><input id="try-input" type="text" maxlength="600" autocomplete="off" enterkeyhint="send" aria-label="${Y.input}" placeholder="${Y.example}"><button type="submit">${Y.send}</button></form>
+        <form class="try__form" id="try-form" onsubmit="return false"><input id="try-input" type="text" maxlength="600" autocomplete="off" enterkeyhint="send" aria-label="${Y.input}" placeholder="${Y.example}"><button type="submit">${Y.send}</button></form>
       </div>
       <div class="try__side">
         <div class="g-card try__call">

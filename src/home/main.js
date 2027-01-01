@@ -5,6 +5,7 @@ import { pageHTML, T } from './markup.js'
 import { CALL } from './copy.js'
 import { PROGRAM, CALM, WRITE_START, WRITE_END } from './program.js'
 import { runWhileVisible, reducedMotion } from './ui.js'
+import { startTryout } from './tryout.js'
 
 const $ = (s) => document.querySelector(s)
 const C = T.card
@@ -28,11 +29,8 @@ if (!app.querySelector('#top')) app.innerHTML = pageHTML
   links.addEventListener('pointerleave', hide); links.addEventListener('focusout', hide)
 }
 
-// ---- "Thử Bonia": its script comes when somebody gets near it ------------------------------------------------------
-{
-  const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { near.disconnect(); import('./tryout.js').catch((e) => console.warn(e)) } }, { rootMargin: '600px' })
-  near.observe($('#thu'))
-}
+// ---- "Thử Bonia" ----------------------------------------------------------------------------------------------------
+startTryout()
 
 // ---- the dot field + the status card that follows it ------------------------------------------------------------
 const heroEl = $('.hero'), canvas = $('#wall')
