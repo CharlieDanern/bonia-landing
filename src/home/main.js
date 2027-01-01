@@ -32,8 +32,10 @@ if (!app.querySelector('#top')) app.innerHTML = pageHTML
 const heroEl = $('.hero'), canvas = $('#wall')
 const capIn = $('.cap__in'), capDots = [...document.querySelectorAll('.cap__dots i')]
 const callcard = $('#callcard'), ccStatus = $('#cc-status')
-const ccLine = { greet: $('#cc-l1'), msg: $('#cc-l2') }, ccSpan = { greet: $('#cc-l1 span'), msg: $('#cc-l2 span') }
-const CARD_STATE = { idle: 'idle', ring: 'ring', greet: 'live', msg: 'live', note: 'note', noted: 'note', done: 'done' }
+const ccLine = { greet: $('#cc-l1'), msg: $('#cc-l2'), ask: $('#cc-l3'), answer: $('#cc-l4') }
+const ccSpan = Object.fromEntries(Object.entries(ccLine).map(([k, e]) => [k, e.querySelector('span')]))
+const PAIR = { greet: ['greet', 'msg'], msg: ['greet', 'msg'], ask: ['ask', 'answer'], answer: ['ask', 'answer'] } // two lines that stand together
+const CARD_STATE = { idle: 'idle', ring: 'ring', greet: 'live', msg: 'live', note: 'note', noted: 'note', done: 'done', ask: 'chat', answer: 'chat' }
 const ccRows = [...callcard.querySelectorAll('.cc-row')]
 const ROW_T = (WRITE_END - WRITE_START) / ccRows.length // each row of the note takes a third of the writing
 callcard.style.setProperty('--row', `${ROW_T.toFixed(2)}s`)
@@ -59,11 +61,13 @@ function onPhase(k, p) {
   if (p.key === 'note') setRows(-1); else if (p.key === 'noted') setRows(ccRows.length)
   said = C.said[p.key] || null; saidShown = -1; lastSec = -1
   if (said) {
-    // a short live transcript: Bonia's greeting stays while the caller's message is typed under it
+    // a short live transcript: the first line stays while the second is typed under it (Bonia's greeting and the caller; a message and Bonia)
+    const [one, two] = PAIR[p.key]
     saidSpan = ccSpan[p.key]; saidSpan.textContent = ''
-    ccSpan.greet.textContent = p.key === 'msg' ? C.said.greet.text : ''
-    ccLine.msg.hidden = p.key !== 'msg'
-    ccLine.greet.classList.toggle('is-typing', p.key === 'greet'); ccLine.msg.classList.toggle('is-typing', p.key === 'msg')
+    ccSpan[one].textContent = p.key === two ? C.said[one].text : ''
+    ccLine[two].hidden = p.key !== two
+    ccLine[one].classList.toggle('is-typing', p.key === one); ccLine[two].classList.toggle('is-typing', p.key === two)
+    if (st === 'chat') ccStatus.textContent = C.chat.status
   } else ccStatus.textContent = p.key === 'noted' ? C.note.statusDone : C[st].status
 }
 // while Bonia is on the line: the call timer runs and the words are typed as they are said
@@ -71,7 +75,7 @@ function onFrame(k, tl, p) {
   if (p.key === 'note') setRows(Math.max(-1, Math.min(ccRows.length, Math.floor((tl - WRITE_START) / ROW_T))))
   if (!said) return
   const sec = Math.floor(p.key === 'greet' ? tl : greetDur + tl)
-  if (sec !== lastSec) { lastSec = sec; ccStatus.textContent = `00:${String(sec).padStart(2, '0')}` }
+  if (CARD_STATE[p.key] === 'live' && sec !== lastSec) { lastSec = sec; ccStatus.textContent = `00:${String(sec).padStart(2, '0')}` }
   const n = Math.max(0, Math.min(said.text.length, Math.floor((tl - 0.7) * 36)))
   if (n !== saidShown) { saidShown = n; saidSpan.textContent = said.text.slice(0, n) }
 }

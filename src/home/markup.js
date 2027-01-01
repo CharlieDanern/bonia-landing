@@ -8,10 +8,11 @@ import { PROGRAM } from './program.js'
 // Founder's words (2026-12-10): title, sub, features heading + lead, hotline lead + foot, prices heading,
 // final heading. The rest is built from facts in copy.js; the founder edits copy himself.
 export const T = {
-  title: ['Lễ tân AI', 'Nghe điện thoại 24/7'],
-  sub: 'Bonia trả lời điện thoại khách hàng ngay trên chính số Hotline của bạn, và cả tin nhắn Zalo OA, WhatsApp.',
+  chip: 'Lễ tân AI cho điện thoại và tin nhắn',
+  title: ['Không trả lời kịp,', 'đừng để mất khách.'],
+  sub: 'Khách gọi hay nhắn tin lúc bạn đang bận, Bonia trả lời thay, <br>ngay trên số điện thoại, Zalo OA và WhatsApp bạn đang dùng.',
   feat: {
-    kicker: 'Tính năng',
+    kicker: 'Điện thoại',
     beats: ['Bắt máy', 'Trò chuyện', 'Báo cáo'],
     lead: 'Bonia bắt máy, trò chuyện với khách hàng bằng tiếng Việt tự nhiên theo đúng thông tin bạn đã cài đặt, rồi tổng hợp lại thông tin và báo cáo cho bạn.',
   },
@@ -24,7 +25,7 @@ export const T = {
   msg: {
     kicker: 'Tin nhắn',
     h2: 'Trả lời tin nhắn Zalo\u00a0OA\u00a0và\u00a0WhatsApp.',
-    lead: 'Bonia tự động trả lời tin nhắn của khách hàng 24/7 theo bảng giá và thông tin của cơ sở, giống như khi nghe điện thoại. Có trong gói Bonia Pro+.',
+    lead: 'Bạn chỉ cần dặn một lần: Bonia trả lời tin nhắn theo cùng bảng giá và thông tin như khi nghe điện thoại. Có trong gói Bonia Pro+.',
     inbox: 'Tin nhắn',
     points: [
       ['Tin nhắn về một nơi', 'Zalo OA và WhatsApp nằm chung trong ứng dụng Bonia.'],
@@ -37,7 +38,7 @@ export const T = {
     h2: 'Dùng ngay trên số hotline bạn đang có.',
     lead: 'Không đổi số hotline, không cần kết nối hệ thống tổng đài, không đầu tư thiết bị mới.',
     noneLabel: 'Không cần',
-    none: ['Đổi số hotline', 'Kết nối tổng đài', 'Đầu tư thiết bị mới', 'Thêm người trực máy'],
+    none: ['Phí cài đặt', 'Đổi số hotline', 'Kết nối tổng đài', 'Đầu tư thiết bị mới', 'Thêm người trực máy'],
     footBold: 'Cài đặt 5–10 phút.',
     foot: 'Điện thoại bạn vẫn đổ chuông và bạn vẫn có thể chủ động bắt máy nghe bình thường.',
     nodes: [
@@ -59,7 +60,11 @@ export const T = {
     live: { title: 'Bonia đang nghe máy' },
     note: { status: 'Đang tổng hợp', statusDone: 'Đã tổng hợp', title: 'Bonia tổng hợp cuộc gọi', rows: [['Ai gọi', CALL.caller.name], ['Cần gì', 'Đặt lịch gội đầu, 15:00 ngày mai'], ['Gọi lại', 'Cần xác nhận']] },
     done: { status: 'Vừa xong' },
-    said: { greet: { who: 'Bonia', text: CALL.turns[0].text }, msg: { who: CALL.caller.name, text: CALL.turns[1].text } },
+    chat: { title: 'Minh Anh nhắn tin', status: 'Zalo OA' },
+    said: {
+      greet: { who: 'Bonia', text: CALL.turns[0].text }, msg: { who: CALL.caller.name, text: CALL.turns[1].text },
+      ask: { who: 'Minh Anh', text: 'Bên mình mở cửa đến mấy giờ ạ?' }, answer: { who: 'Bonia', text: 'Dạ, bên em mở cửa đến 21:00 ạ.' },
+    },
   },
   // the footer: everything the live site's footers carry today, minus the two products that are hidden for now
   foot: {
@@ -131,6 +136,10 @@ const callCard = `
         <p class="n-body cc-said" id="cc-l1"><b>${C.said.greet.who}</b><span></span></p>
         <p class="n-body cc-said cc-said--caller" id="cc-l2"><b>${C.said.msg.who}</b><span></span></p>
       </div>
+      <div class="cc-view" data-v="chat"><p class="n-title">${C.chat.title}</p>
+        <p class="n-body cc-said cc-said--caller" id="cc-l3"><b>${C.said.ask.who}</b><span></span></p>
+        <p class="n-body cc-said" id="cc-l4"><b>${C.said.answer.who}</b><span></span></p>
+      </div>
       <div class="cc-view" data-v="note"><p class="n-title">${C.note.title}</p>
         <div class="cc-rows">${C.note.rows.map(([k, v]) => `<p class="cc-row"><b>${k}</b><i></i><span>${v}</span></p>`).join('')}</div>
       </div>
@@ -144,11 +153,11 @@ const hero = `
     <span class="cap__text"><span class="cap__in"></span></span><span class="cap__dots">${PROGRAM.map(() => '<i></i>').join('')}</span>
   </div>
   <div class="hero__copy" id="hero-copy">
-    ${chip}
+    <p class="chip g"><span class="dot"></span>${T.chip}</p>
     <h1 class="headline">${T.title.map((l) => `<span class="hl"><span class="hl__in">${l}</span></span>`).join('')}</h1>
     <p class="sub">${T.sub}</p>
     ${storeBadges()}
-    <p class="note"><span>${HERO.cta}</span><span class="sep">·</span><span>${HERO.ctaNote}</span></p>
+    <p class="note"><span>${HERO.cta}</span><span class="sep">·</span><span>Không phí cài đặt</span></p>
   </div>
   <aside class="hero__aside" id="hero-aside" aria-hidden="true">${callCard}</aside>
 </section>`
@@ -258,7 +267,7 @@ const messages = `
 
 // ---- the existing hotline: one switch, nothing else to buy ---------------------------------------------------
 const L = T.line
-const noneIcons = ['sim', 'pbx', 'device', 'person']
+const noneIcons = ['prices', 'sim', 'pbx', 'device', 'person']
 const wire = (cls = '') => `<li class="wire ${cls}" aria-hidden="true"><i></i></li>`
 const hotline = `
 <section class="sec" id="cach-hoat-dong">

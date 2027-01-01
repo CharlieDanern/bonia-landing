@@ -10,6 +10,9 @@ export const PROGRAM = [
   { id: 'write', key: 'note', label: 'Bonia tổng hợp', dur: 4.1 },
   { id: 'tick', key: 'noted', label: 'Bonia tổng hợp', dur: 2.5 },
   { id: 'text', key: 'done', text: ['Đã báo lại'], label: 'Đã báo cho bạn', dur: 4.0, ripple: true },
+  // and the other door a customer comes through: a message
+  { id: 'text', key: 'ask', text: ['Mở cửa đến', 'mấy giờ ạ?'], label: 'Khách nhắn tin', dur: 3.9 },
+  { id: 'text', key: 'answer', text: ['Dạ, đến 21:00'], phone: ['Dạ, đến', '21:00'], label: 'Bonia trả lời', dur: 4.2, ripple: true },
 ]
 // the pen starts once the wipe from the last step has passed, and is done by WRITE_END
 // (the status card fills its rows over the same time)

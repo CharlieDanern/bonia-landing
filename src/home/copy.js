@@ -25,7 +25,7 @@ export const BRAND = {
 }
 
 export const NAV = [
-  { label: 'Tính năng', href: '#tinh-nang' },
+  { label: 'Điện thoại', href: '#tinh-nang' },
   { label: 'Tin nhắn', href: '#tin-nhan' },
   { label: 'Cách hoạt động', href: '#cach-hoat-dong' },
   { label: 'Bảng giá', href: '#bang-gia' },

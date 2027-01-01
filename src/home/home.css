@@ -116,8 +116,9 @@ main { overflow-x: clip; }
 .cc-led { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--mint-deep); box-shadow: 0 0 0 3px rgba(101, 255, 144, .28); }
 .callcard[data-state="idle"] .cc-led { animation: ledBeat 2.1s ease-out infinite; }
 .callcard[data-state="ring"] .cc-led { background: var(--blue-600); box-shadow: 0 0 0 3px rgba(125, 185, 218, .35); animation: ledBlink .56s steps(2) infinite; }
-.callcard[data-state="ring"] .cc-status, .callcard[data-state="live"] .cc-status, .callcard[data-state="note"]:not(.is-noted) .cc-status { color: var(--blue-600); }
+.callcard[data-state="ring"] .cc-status, .callcard[data-state="live"] .cc-status, .callcard[data-state="chat"] .cc-status, .callcard[data-state="note"]:not(.is-noted) .cc-status { color: var(--blue-600); }
 .callcard[data-state="note"]:not(.is-noted) .cc-led { background: var(--blue-600); box-shadow: 0 0 0 3px rgba(125, 185, 218, .35); animation: ledBlink .9s steps(2) infinite; }
+.callcard[data-state="chat"] .cc-led { background: var(--blue-600); box-shadow: 0 0 0 3px rgba(125, 185, 218, .35); }
 .callcard[data-state="live"] .cc-led { display: none; }
 .callcard[data-state="live"] .cc-status .meter { display: inline-flex; }
 @keyframes ledBeat { 0% { box-shadow: 0 0 0 0 rgba(23, 184, 90, .55) } 70%, 100% { box-shadow: 0 0 0 7px rgba(23, 184, 90, 0) } }
@@ -126,7 +127,7 @@ main { overflow-x: clip; }
 .cc-view { position: absolute; inset: 0; display: flex; flex-direction: column; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
 .cc-view .n-title { margin-top: 0; }
 .callcard[data-state="idle"] [data-v="idle"], .callcard[data-state="ring"] [data-v="ring"],
-.callcard[data-state="live"] [data-v="live"], .callcard[data-state="note"] [data-v="note"], .callcard[data-state="done"] [data-v="done"] { opacity: 1; transform: none; transition-delay: .14s; }
+.callcard[data-state="live"] [data-v="live"], .callcard[data-state="chat"] [data-v="chat"], .callcard[data-state="note"] [data-v="note"], .callcard[data-state="done"] [data-v="done"] { opacity: 1; transform: none; transition-delay: .14s; }
 .cc-view .n-actions { margin-top: auto; }
 .cc-standby { display: flex; gap: 5px; margin-top: auto; padding-bottom: 8px; } /* a flat row of dots: the line is quiet */
 .cc-standby i { width: 4px; height: 4px; border-radius: 50%; background: var(--grey-400); animation: standby 2.4s ease-in-out infinite; }
@@ -514,6 +515,7 @@ details[open] .plus::after { transform: rotate(0); }
   .hero__copy { max-width: 54%; bottom: 26px; }
   .headline { margin-top: 14px; font-size: min(4.6vw, 11.5vh); }
   .sub { margin-top: 12px; white-space: normal; max-width: 36ch; font-size: 16px; }
+  .sub br { display: none; }
   .hero .store-badges { margin-top: 18px; }
 }
 @media (max-width: 1020px) {
@@ -535,6 +537,7 @@ details[open] .plus::after { transform: rotate(0); }
   .chip { font-size: 12.5px; padding: 6px 12px 6px 10px; }
   .headline { font-size: 10.4vw; font-stretch: 104%; margin-top: 14px; line-height: 1.12; }
   .sub { font-size: 16px; margin-top: 12px; white-space: normal; max-width: 34ch; }
+  .sub br { display: none; }
   .store-badges { margin-top: 18px; gap: 8px; }
   .store-badge { padding: 12px 18px 12px 14px; }
   .store-badge__name { font-size: 15px; }
